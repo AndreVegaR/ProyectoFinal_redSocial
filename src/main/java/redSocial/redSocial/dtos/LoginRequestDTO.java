@@ -15,10 +15,10 @@ public class LoginRequestDTO {
 
     @NotNull()
     @Min(1)
-    private String username;
+    private String correo;
 
     @NotNull()
     @Min(8)
     @Max(255)
-    private String password;
+    private String contrasenia;
 }

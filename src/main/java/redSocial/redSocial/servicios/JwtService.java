@@ -89,12 +89,12 @@ public class JwtService {
      * - signWith          → firma el token con HMAC-SHA256 y nuestra clave secreta.
      * - compact()         → serializa todo a la cadena Base64 final.
      *
-     * @param username el nombre de usuario que irá como "subject" del token
+     * @param correo el correo de usuario que irá como "subject" del token
      * @return el JWT como String listo para enviarse al cliente
      */
-    public String generateToken(String username) {
+    public String generateToken(String correo) {
         return Jwts.builder()
-                .subject(username)                                  // sub = username
+                .subject(correo)                                  // sub = correo
                 .issuedAt(new Date())                               // iat = ahora
                 .expiration(new Date(System.currentTimeMillis() + expiration))  // exp = ahora + 24h
                 .signWith(getSigningKey())                          // firma con HS256

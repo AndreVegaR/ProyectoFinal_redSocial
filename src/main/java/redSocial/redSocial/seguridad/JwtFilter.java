@@ -54,37 +54,18 @@ public class JwtFilter extends OncePerRequestFilter {
     // ================================================================
 
     /**
-     * Define si una ruta es pública (no requiere autenticación).
-     *
-     * Rutas públicas:
-     *   POST /api/auth/login  → aquí es donde SE OBTIENE el token
-     *   POST /api/users       → registro de nuevos usuarios
-     *   GET  /api/posts       → ver todos los posts (es público)
-     *   GET  /api/posts/{id}  → ver un post (es público)
-     *   GET  /api/comments/*  → ver comentarios (es público)
-     *
-     * @param request la petición HTTP actual
-     * @return true si la ruta es pública (no necesita token)
+     * Este método lo que hace es definir si una ruta es pública o no
+     * @param request peticion http
+     * @return true si la ruta es publica
      */
     private boolean isPublicRoute(HttpServletRequest request) {
-        String method = request.getMethod();    // GET, POST, PUT, DELETE...
-        String path   = request.getRequestURI(); // /api/auth/login, /api/posts, etc.
+        String method = request.getMethod();
+        String path   = request.getRequestURI();
 
-        // El login siempre es público (es donde se obtiene el token)
-        if (path.equals("/api/auth/login") && method.equals("POST")) return true;
+        if (path.equals("/api/sesiones") && method.equals("POST")) return true;
 
-        // El registro de usuarios es público (no necesitas estar logueado para registrarte)
-        if (path.equals("/api/users") && method.equals("POST")) return true;
+        if (path.equals("/api/usuarios") && method.equals("POST")) return true;
 
-        // Ver todos los posts o un post específico es público
-        if (path.equals("/api/posts") && method.equals("GET")) return true;
-        if (path.startsWith("/api/posts/") && method.equals("GET")
-                && !path.equals("/api/posts/mine")) return true;
-
-        // Ver comentarios de un post es público
-        if (path.startsWith("/api/comments/post/") && method.equals("GET")) return true;
-
-        // Todo lo demás requiere autenticación
         return false;
     }
 

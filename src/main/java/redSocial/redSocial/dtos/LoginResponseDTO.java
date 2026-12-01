@@ -23,5 +23,7 @@ public class LoginResponseDTO {
      * iat fecha en la que se creó
      * exp fecha de expiración
      */
+    private String mensaje;
     private String token;
+    private UsuarioResponseDTO usuario;
 }

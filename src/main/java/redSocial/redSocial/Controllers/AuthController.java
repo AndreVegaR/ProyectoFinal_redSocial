@@ -1,8 +1,19 @@
 package redSocial.redSocial.Controllers;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import redSocial.redSocial.dtos.LoginRequestDTO;
+import redSocial.redSocial.dtos.LoginResponseDTO;
+import redSocial.redSocial.modelos.Usuario;
+import redSocial.redSocial.servicios.AuthService;
+import redSocial.redSocial.servicios.JwtService;
+import redSocial.redSocial.servicios.UsuarioService;
+
+import java.util.Map;
 
 /**
  * Maneja los endpoint de auntenticación
@@ -15,11 +26,20 @@ import org.springframework.web.bind.annotation.RestController;
  * @RequestMapping -> es el prefijo de la ruta para todos los métodos.
  */
 @RestController
-@RequestMapping("/api/autenticacion")
+@RequestMapping("/api")
 public class AuthController {
 
-    /**
-     * Se ocupa acceder a la base de datos para verificar la credencial
-     *
-     */
+    @Autowired
+    private AuthService authService;
+
+    @Autowired
+    private JwtService jwtService;
+
+    @PostMapping("/sesiones")
+    public ResponseEntity<LoginResponseDTO> iniciarSesion(@RequestBody LoginRequestDTO requestDTO) {
+        LoginResponseDTO response = authService.iniciarSesion(requestDTO);
+        return ResponseEntity.ok(response);
+
+    }
+
 }
