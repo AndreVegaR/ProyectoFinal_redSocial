@@ -1,0 +1,107 @@
+package redSocial.redSocial.servicios;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import redSocial.redSocial.Repositorios.CategoriaRepository;
+import redSocial.redSocial.Repositorios.LugarRepository;
+import redSocial.redSocial.dtos.CategoriaDTO;
+import redSocial.redSocial.dtos.LugarRequestDTO;
+import redSocial.redSocial.dtos.LugarResponseDTO;
+import redSocial.redSocial.modelos.Categoria;
+import redSocial.redSocial.modelos.Direccion;
+import redSocial.redSocial.modelos.Lugar;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class LugarService {
+
+    @Autowired
+    private LugarRepository lugarRepository;
+
+    @Autowired
+    private CategoriaRepository categoriaRepository;
+
+    @Transactional(readOnly = true)
+    public List<LugarResponseDTO> listarLugares(String busqueda) {
+        List<Lugar> lugares = (busqueda != null && !busqueda.isBlank())
+                ? lugarRepository.findByNombreContainingIgnoreCase(busqueda)
+                : lugarRepository.findAll();
+        return listaEntidadDTO(lugares);
+    }
+
+    @Transactional(readOnly = true)
+    public LugarResponseDTO buscarPorId(Long id) {
+        return entidadDto(obtenerEntidadPorId(id));
+    }
+
+    private Lugar obtenerEntidadPorId(Long id) {
+        return lugarRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("No se encontró el lugar con ID: " + id));
+    }
+
+    private void eliminarArchivo(String nombreArchivo) throws IOException {
+        if (nombreArchivo != null && !nombreArchivo.isBlank()) {
+            Files.deleteIfExists(Paths.get("src/main/resources/recursos/imgs/").resolve(nombreArchivo));
+        }
+    }
+
+    private String guardarArchivoEnCarpeta(MultipartFile imagen) throws IOException {
+        String carpetaDestino = "src/main/resources/recursos/imgs/";
+        Path rutaCarpeta = Paths.get(carpetaDestino);
+
+        if (!Files.exists(rutaCarpeta)) {
+            Files.createDirectories(rutaCarpeta);
+        }
+
+        String nombreArchivo = UUID.randomUUID().toString() + "_" + imagen.getOriginalFilename();
+        Path rutaArchivo = rutaCarpeta.resolve(nombreArchivo);
+        Files.copy(imagen.getInputStream(), rutaArchivo, StandardCopyOption.REPLACE_EXISTING);
+
+        return nombreArchivo;
+    }
+
+    private LugarResponseDTO entidadDto(Lugar lugar) {
+        if (lugar == null) return null;
+
+        LugarResponseDTO dto = new LugarResponseDTO();
+        dto.setId(lugar.getId());
+        dto.setNombre(lugar.getNombre());
+        dto.setDescripcion(lugar.getDescripcion());
+        dto.setCalificacionPromedio(lugar.getCalificacionPromedio());
+        dto.setImagenUrl(lugar.getImagenUrl());
+        dto.setEstado(lugar.getEstado());
+        dto.setCategoria(entidadDto(lugar.getCategoria()));
+
+        if (lugar.getDireccion() != null) {
+            dto.setCalle(lugar.getDireccion().getCalle());
+            dto.setNumero(lugar.getDireccion().getNumero());
+            dto.setColonia(lugar.getDireccion().getColonia());
+            dto.setLatitud(String.valueOf(lugar.getDireccion().getLatitud()));
+            dto.setLongitud(String.valueOf(lugar.getDireccion().getLongitud()));
+        }
+
+        return dto;
+    }
+
+    private CategoriaDTO entidadDto(Categoria categoria) {
+        if (categoria == null) return null;
+
+        CategoriaDTO dto = new CategoriaDTO();
+        dto.setId(categoria.getId());
+        dto.setNombre(categoria.getNombre());
+        return dto;
+    }
+
+    private List<LugarResponseDTO> listaEntidadDTO(List<Lugar> lugares) {
+        return lugares.stream().map(this::entidadDto).toList();
+    }
+}
