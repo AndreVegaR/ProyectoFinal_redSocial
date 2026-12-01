@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import redSocial.redSocial.dtos.LoginRequestDTO;
 import redSocial.redSocial.dtos.LoginResponseDTO;
 import redSocial.redSocial.dtos.UsuarioResponseDTO;
+import redSocial.redSocial.exceptions.CredencialesInvalidasException;
 import redSocial.redSocial.modelos.Usuario;
 
 @Service
@@ -20,11 +21,11 @@ public class AuthService {
     @Autowired
     private JwtService jwtService;
 
-    public LoginResponseDTO iniciarSesion(LoginRequestDTO requestDTO){
+    public LoginResponseDTO iniciarSesion(LoginRequestDTO requestDTO) {
         Usuario usuario = usuarioService.findByCorreo(requestDTO.getCorreo());
 
         if (!usuario.getContrasenia().equals(requestDTO.getContrasenia())) {
-            //excepcion personalizada
+            throw new CredencialesInvalidasException("Correo o contraseñas incorrectos");
         }
 
         String token = jwtService.generateToken(usuario.getCorreo());

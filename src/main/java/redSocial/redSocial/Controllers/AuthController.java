@@ -17,10 +17,10 @@ import java.util.Map;
 
 /**
  * Maneja los endpoint de auntenticación
- *
+ * <p>
  * manneja el inicio y registro
- *
- *  la ruta base de este proceso es /api/autenticacion
+ * <p>
+ * la ruta base de este proceso es /api/autenticacion
  *
  * @RestController -> responde con un json, ya no con el html
  * @RequestMapping -> es el prefijo de la ruta para todos los métodos.
@@ -36,7 +36,7 @@ public class AuthController {
     private JwtService jwtService;
 
     @PostMapping("/sesiones")
-    public ResponseEntity<LoginResponseDTO> iniciarSesion(@RequestBody LoginRequestDTO requestDTO) {
+    public ResponseEntity<LoginResponseDTO> iniciarSesion(@Valid @RequestBody LoginRequestDTO requestDTO) {
         LoginResponseDTO response = authService.iniciarSesion(requestDTO);
         return ResponseEntity.ok(response);
 

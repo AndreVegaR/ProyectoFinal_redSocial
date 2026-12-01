@@ -121,7 +121,7 @@ public class JwtService {
      * @param token el JWT como String
      * @return el username guardado en el "sub" del token
      */
-    public String extractUsername(String token) {
+    public String extractCorreo(String token) {
         Claims claims = Jwts.parser()
                 .verifyWith(getSigningKey())   // indica la clave para verificar la firma
                 .build()

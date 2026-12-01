@@ -1,4 +1,5 @@
 package redSocial.redSocial.seguridad;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,32 +13,32 @@ import java.io.IOException;
 
 /**
  * ============================================================
- *  JwtFilter — Filtro HTTP que protege los endpoints
+ * JwtFilter — Filtro HTTP que protege los endpoints
  * ============================================================
- *
+ * <p>
  * ¿Qué es un filtro (Filter)?
  * Un filtro intercepta CADA petición HTTP ANTES de que llegue
  * al Controller. Es como una "aduana": revisa que el request
  * tenga los papeles en regla antes de dejarlo pasar.
- *
+ * <p>
  * Este filtro extiende OncePerRequestFilter de Spring, que
  * garantiza que el filtro se ejecuta exactamente UNA VEZ
  * por request (evita duplicados en ciertos escenarios de Spring).
- *
+ * <p>
  * Flujo de cada petición:
- *
- *   [Cliente] → [JwtFilter] → ¿Ruta pública? → SÍ → [Controller]
- *                                              → NO → ¿Tiene token?
- *                                                      → SÍ → ¿Token válido?
- *                                                               → SÍ → [Controller]
- *                                                               → NO → 401
- *                                                      → NO → 401
- *
+ * <p>
+ * [Cliente] → [JwtFilter] → ¿Ruta pública? → SÍ → [Controller]
+ * → NO → ¿Tiene token?
+ * → SÍ → ¿Token válido?
+ * → SÍ → [Controller]
+ * → NO → 401
+ * → NO → 401
+ * <p>
  * IMPORTANTE: Este filtro NO modifica ningún Controller existente.
  * Es completamente transparente para el resto del código.
  *
  * @Component → Spring registra esta clase como un bean.
- *              NexusApplication la registra como filtro activo.
+ * NexusApplication la registra como filtro activo.
  */
 @Component
 public class JwtFilter extends OncePerRequestFilter {
@@ -55,12 +56,13 @@ public class JwtFilter extends OncePerRequestFilter {
 
     /**
      * Este método lo que hace es definir si una ruta es pública o no
+     *
      * @param request peticion http
      * @return true si la ruta es publica
      */
     private boolean isPublicRoute(HttpServletRequest request) {
         String method = request.getMethod();
-        String path   = request.getRequestURI();
+        String path = request.getRequestURI();
 
         if (path.equals("/api/sesiones") && method.equals("POST")) return true;
 
@@ -75,8 +77,9 @@ public class JwtFilter extends OncePerRequestFilter {
 
     /**
      * Este método se ejecuta en CADA petición HTTP.
-     *
+     * <p>
      * Parámetros que recibe Spring automáticamente:
+     *
      * @param request  el objeto que representa la petición HTTP del cliente
      * @param response el objeto que representa la respuesta que devolveremos
      * @param chain    la cadena de filtros: llamar a chain.doFilter() significa
@@ -142,7 +145,7 @@ public class JwtFilter extends OncePerRequestFilter {
         // con: request.getAttribute("username")
         // → Se usa en GET /api/posts/mine para filtrar por el usuario autenticado.
         //
-        String username = jwtService.extractUsername(token);
+        String username = jwtService.extractCorreo(token);
         request.setAttribute("username", username);
 
         // Continuamos la cadena: el request pasa al Controller
@@ -155,7 +158,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
     /**
      * Escribe una respuesta 401 Unauthorized en formato JSON.
-     *
+     * <p>
      * No podemos usar ResponseEntity aquí porque estamos en un Filtro,
      * no en un Controller. Usamos el HttpServletResponse directamente
      * para escribir la respuesta.
