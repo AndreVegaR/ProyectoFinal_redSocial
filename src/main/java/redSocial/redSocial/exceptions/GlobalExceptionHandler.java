@@ -83,4 +83,13 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now());
         return new ResponseEntity<>(errorDTO, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity<ErrorDTO> manejarRecursoNoEncontrado(RecursoNoEncontradoException ex) {
+        List<String> detalles = new ArrayList<>();
+        detalles.add(ex.getMessage());
+
+        ErrorDTO errorDTO = new ErrorDTO("Recurso no encontrado", detalles, LocalDateTime.now());
+        return new ResponseEntity<>(errorDTO, HttpStatus.NOT_FOUND);
+    }
 }
