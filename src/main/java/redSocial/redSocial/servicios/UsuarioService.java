@@ -1,18 +1,20 @@
 package redSocial.redSocial.servicios;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.UsuarioRepository;
-import redSocial.redSocial.dtos.ActualizarPerfilRequestDTO;
-import redSocial.redSocial.dtos.PerfilResponseDTO;
-import redSocial.redSocial.dtos.UsuarioRequestDTO;
-import redSocial.redSocial.dtos.UsuarioResponseDTO;
+import redSocial.redSocial.dtos.*;
 import redSocial.redSocial.exceptions.CamposFaltantesException;
 import redSocial.redSocial.exceptions.CredencialesInvalidasException;
+import redSocial.redSocial.exceptions.OperacionInvalidaException;
 import redSocial.redSocial.exceptions.RecursoNoEncontradoException;
 import redSocial.redSocial.modelos.Usuario;
 import redSocial.redSocial.repositorios.ResenaRepository;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class UsuarioService {
@@ -23,11 +25,11 @@ public class UsuarioService {
     @Autowired
     private ResenaRepository resenaRepository;
 
-    public Usuario findByCorreo(String correo){
+    public Usuario findByCorreo(String correo) {
         return usuarioRepository.findByCorreo(correo);
     }
 
-    public UsuarioResponseDTO registrarUsuario(UsuarioRequestDTO dto){
+    public UsuarioResponseDTO registrarUsuario(UsuarioRequestDTO dto) {
         if (dto.getCorreo() == null || dto.getCorreo().isBlank() ||
                 dto.getContrasenia() == null || dto.getContrasenia().isBlank() ||
                 dto.getNickname() == null || dto.getNickname().isBlank()) {
@@ -55,11 +57,11 @@ public class UsuarioService {
         return response;
     }
 
-    public PerfilResponseDTO actualizarPerfil(Long id, ActualizarPerfilRequestDTO perfilRequestDTO,String correoValido){
+    public PerfilResponseDTO actualizarPerfil(Long id, ActualizarPerfilRequestDTO perfilRequestDTO, String correoValido) {
         Usuario actualizado = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
 
-        if(!actualizado.getCorreo().equals(correoValido)){
+        if (!actualizado.getCorreo().equals(correoValido)) {
             throw new CredencialesInvalidasException("No tiene acceso a modificar este perfil");
         }
 
@@ -108,4 +110,71 @@ public class UsuarioService {
                 siguiendo,
                 esPropio);
     }
+
+    private Usuario buscarActivo(Long id) {
+        return usuarioRepository.findById(id)
+                .filter(u -> u.getEstado() == Estado.ACTIVO)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
+    }
+
+    @Transactional
+    public List<SeguidorResponseDTO> consultarSeguidores(Long id, String correo) {
+        buscarActivo(id);
+        Usuario actual = usuarioRepository.findByCorreo(correo);
+
+        List<SeguidorResponseDTO> lista = new ArrayList<>();
+        for (Usuario u : usuarioRepository.findBySeguidosId(id)) {
+            lista.add(entidadDTO(u, actual));
+        }
+        return lista;
+    }
+
+    private SeguidorResponseDTO entidadDTO(Usuario u, Usuario actual) {
+        boolean siguiendo = actual.getSeguidos().contains(u);
+        return new SeguidorResponseDTO(u.getId(), u.getNickname(), u.getFotoPerfil(), siguiendo);
+    }
+
+    @Transactional
+    public List<SeguidorResponseDTO> consultarSeguidos(Long id, String correo) {
+        Usuario usuario = buscarActivo(id);
+        Usuario actual = usuarioRepository.findByCorreo(correo);
+
+        List<SeguidorResponseDTO> lista = new ArrayList<>();
+
+        for (Usuario u : usuario.getSeguidos()) {
+            boolean siguiendo = actual.getSeguidos().contains(u);
+            lista.add(new SeguidorResponseDTO(u.getId(), u.getNickname(), u.getFotoPerfil(), siguiendo));
+        }
+
+        return lista;
+    }
+
+    @Transactional
+    public PerfilResponseDTO seguir(Long id, String correo) {
+        Usuario actual = usuarioRepository.findByCorreo(correo);
+        Usuario seguido = buscarActivo(id);
+
+        if (actual.getId().equals(id)) {
+            throw new OperacionInvalidaException("No puedes seguirte a ti mismo");
+        }
+        // add regresa false si ya estaba en el set
+        if (!actual.getSeguidos().add(seguido)) {
+            throw new OperacionInvalidaException("Ya sigues a este usuario");
+        }
+        usuarioRepository.save(actual);
+
+        return obtenerPerfil(id, correo);
+    }
+
+    @Transactional
+    public void dejarDeSeguir(Long id, String correo) {
+        Usuario actual = usuarioRepository.findByCorreo(correo);
+        Usuario seguido = buscarActivo(id);
+
+        if (!actual.getSeguidos().remove(seguido)) {
+            throw new RecursoNoEncontradoException("No sigues a este usuario");
+        }
+        usuarioRepository.save(actual);
+    }
+
 }

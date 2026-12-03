@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/usuarios")
-public class UsuarioController {
+public class    UsuarioController {
 
     @Autowired
     private UsuarioService usuarioService;
@@ -44,5 +44,31 @@ public class UsuarioController {
             @RequestBody ActualizarPerfilRequestDTO requestDTO,
             @RequestAttribute("username") String correoValido) {
         return ResponseEntity.ok(usuarioService.actualizarPerfil(id, requestDTO, correoValido));
+    }
+
+    @GetMapping("/{id}/seguidores")
+    public List<SeguidorResponseDTO> consultarSeguidores(@PathVariable Long id,
+                                                         @RequestAttribute("username") String correo) {
+        return usuarioService.consultarSeguidores(id, correo);
+    }
+
+    @GetMapping("/{id}/seguidos")
+    public List<SeguidorResponseDTO> consultarSeguidos(@PathVariable Long id,
+                                                       @RequestAttribute("username") String correo) {
+        return usuarioService.consultarSeguidos(id, correo);
+    }
+
+    @PostMapping("/{id}/seguidores")
+    @ResponseStatus(HttpStatus.CREATED)
+    public PerfilResponseDTO seguir(@PathVariable Long id,
+                                    @RequestAttribute("username") String correo) {
+        return usuarioService.seguir(id, correo);
+    }
+
+    @DeleteMapping("/{id}/seguidores")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void dejarDeSeguir(@PathVariable Long id,
+                              @RequestAttribute("username") String correo) {
+        usuarioService.dejarDeSeguir(id, correo);
     }
 }

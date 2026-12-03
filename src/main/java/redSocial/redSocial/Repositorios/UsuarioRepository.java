@@ -5,6 +5,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import redSocial.redSocial.modelos.Usuario;
 
+import java.util.List;
+
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Usuario findByCorreo(String correo);
@@ -21,4 +23,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     // cuando usemos js srva para decidir el estado del boton de seguir y asi
     @Query("SELECT COUNT(s) FROM Usuario u JOIN u.seguidos s WHERE u.id = :seguidorId AND s.id = :seguidoId")
     long contarRelacion(@Param("seguidorId") Long seguidorId, @Param("seguidoId") Long seguidoId);
+
+    List<Usuario> findBySeguidosId(Long id);
+
 }
