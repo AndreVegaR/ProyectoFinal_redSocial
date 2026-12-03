@@ -40,4 +40,10 @@ public class Usuario extends Cuenta{
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Resena> resenas = new ArrayList<>();
 
+    // Le agregué esto para las descripciones de perfil que tienen las personas
+    // pq vi que no lo tenía cambio añadido el miercoles
+    @Size(max = 255, message = "La descripción no puede superar los 255 caracteres")
+    @Column(length = 255)
+    private String descripcion;
+
 }

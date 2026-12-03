@@ -6,8 +6,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.LugarRepository;
-import redSocial.redSocial.Repositorios.ResenaRepository;
+import redSocial.redSocial.repositorios.ResenaRepository;
 import redSocial.redSocial.Repositorios.UsuarioRepository;
+import redSocial.redSocial.dtos.PerfilResponseDTO;
 import redSocial.redSocial.dtos.ResenaRequestDTO;
 import redSocial.redSocial.dtos.ResenaResponseDTO;
 import redSocial.redSocial.exceptions.RecursoNoEncontradoException;
@@ -44,7 +45,6 @@ public class ResenaService {
         dto.setTexto(resena.getTexto());
         dto.setFecha(resena.getFecha());
         dto.setEstado(resena.getEstado());
-
         Usuario usuario = resena.getUsuario();
         dto.setUsuarioId(usuario.getId());
         dto.setNombreUsuario(usuario.getNickname());
@@ -52,6 +52,7 @@ public class ResenaService {
         Lugar lugar = resena.getLugar();
         dto.setLugarId(lugar.getId());
         dto.setNombreLugar(lugar.getNombre());
+
 
         return dto;
     }
@@ -101,6 +102,20 @@ public class ResenaService {
         lugar.setCalificacionPromedio(promedio);
         lugarRepository.save(lugar);
         return entidadDTO(guardada);
+    }
+
+    public List<ResenaResponseDTO> consultarPorUsuario(Long usuarioId) {
+        if (!usuarioRepository.existsById(usuarioId)) {
+            throw new RecursoNoEncontradoException("Usuario no encontrado");
+        }
+
+        return resenaRepository
+                .findByUsuarioIdAndEstadoOrderByIdDesc(usuarioId, Estado.ACTIVO)
+                .stream().map(this::entidadDTO).toList();
+        // stream para no usar for
+        // map aplica una transformación, entonces, como itero resenia (this)
+        // pasa por el métodod e entidad dto para hacerlo dto y  recolectar esos datos
+        // en una lista gg
     }
 
 }

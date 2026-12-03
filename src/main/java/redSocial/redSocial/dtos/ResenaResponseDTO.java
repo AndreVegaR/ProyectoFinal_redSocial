@@ -15,4 +15,5 @@ public class ResenaResponseDTO {
     private String nombreUsuario;
     private Long lugarId;
     private String nombreLugar;
+
 }
