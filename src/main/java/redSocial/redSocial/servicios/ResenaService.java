@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.LugarRepository;
+import redSocial.redSocial.exceptions.OperacionInvalidaException;
 import redSocial.redSocial.repositorios.ResenaRepository;
 import redSocial.redSocial.Repositorios.UsuarioRepository;
 import redSocial.redSocial.dtos.PerfilResponseDTO;
@@ -131,5 +132,27 @@ public class ResenaService {
         }
         return feed;
     }
+
+
+    @Transactional
+    public void eliminarResena(Long id, String correo) {
+        Resena resena = resenaRepository.findById(id)
+                .filter(r -> r.getEstado() == Estado.ACTIVO)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Reseña no encontrada"));
+
+        if (!resena.getUsuario().getCorreo().equals(correo)) {
+            throw new OperacionInvalidaException("Solo puedes borrar tus propias reseñas");
+        }
+
+        resena.setEstado(Estado.INACTIVO);
+        resenaRepository.save(resena);
+
+        Lugar lugar = resena.getLugar();
+        lugar.setCalificacionPromedio(resenaRepository.promedioPorLugar(lugar.getId(), Estado.ACTIVO));
+        lugarRepository.save(lugar);
+    }
+
+
+
 
 }

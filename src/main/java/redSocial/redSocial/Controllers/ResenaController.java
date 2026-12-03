@@ -32,4 +32,11 @@ public class ResenaController {
     public List<ResenaResponseDTO> consultarFeed(@RequestAttribute("username") String correo) {
         return resenaService.consultarFeed(correo);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminarResena(@PathVariable Long id,
+                               @RequestAttribute("username") String correo) {
+        resenaService.eliminarResena(id, correo);
+    }
 }

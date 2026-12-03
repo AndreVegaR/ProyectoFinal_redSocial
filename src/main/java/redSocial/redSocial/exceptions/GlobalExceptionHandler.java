@@ -24,7 +24,7 @@ public class GlobalExceptionHandler {
     /**
      * Maneja los errores de validación (@NotBlank, @Size, @Email, etc.)
      * que se disparan cuando un DTO con @Valid trae datos incorrectos.
-     * Responde con 400 (Bad Request).
+     * Responde con 400 (Bad Request)
      */
     @ExceptionHandler
     public ResponseEntity<ErrorDTO> manejarValidaciones(MethodArgumentNotValidException ex) {
@@ -38,10 +38,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorDTO, HttpStatus.BAD_REQUEST);
     }
 
-    /**
-     * Maneja el caso de correo o contraseña incorrectos en el login.
-     * Responde con 401 (Unauthorized).
-     */
     @ExceptionHandler(CredencialesInvalidasException.class)
     public ResponseEntity<ErrorDTO> manejarCredencialesInvalidas(CredencialesInvalidasException ex) {
         List<String> detalles = new ArrayList<>();
@@ -67,11 +63,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorDTO, HttpStatus.BAD_REQUEST);
     }
 
-    /**
-     * Último recurso: maneja cualquier excepción que no tenga
-     * un handler más específico arriba.
-     *
-     */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDTO> manejarExcepcionGeneral(Exception ex) {
         List<String> detalles = new ArrayList<>();
@@ -91,5 +82,21 @@ public class GlobalExceptionHandler {
 
         ErrorDTO errorDTO = new ErrorDTO("Recurso no encontrado", detalles, LocalDateTime.now());
         return new ResponseEntity<>(errorDTO, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(OperacionInvalidaException.class)
+    public ResponseEntity<ErrorDTO> manejarOperacionInvalida(OperacionInvalidaException ex) {
+        List<String> detalles = new ArrayList<>();
+        detalles.add(ex.getMessage());
+        ErrorDTO errorDTO = new ErrorDTO("Operación inválida", detalles, LocalDateTime.now());
+        return new ResponseEntity<>(errorDTO, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(CamposFaltantesException.class)
+    public ResponseEntity<ErrorDTO> manejarCamposFaltantes(CamposFaltantesException ex) {
+        List<String> detalles = new ArrayList<>();
+        detalles.add(ex.getMessage());
+        ErrorDTO errorDTO = new ErrorDTO("Faltan campos obligatorios", detalles, LocalDateTime.now());
+        return new ResponseEntity<>(errorDTO, HttpStatus.BAD_REQUEST);
     }
 }
