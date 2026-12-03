@@ -85,6 +85,19 @@ public class UsuarioService {
         return obtenerPerfil(guardadoActualizado.getId(), correoValido);
     }
 
+    @Transactional
+    public List<SeguidorResponseDTO> buscarUsuarios(String busqueda, String correo) {
+        Usuario actual = usuarioRepository.findByCorreo(correo);
+
+        List<SeguidorResponseDTO> lista = new ArrayList<>();
+        for (Usuario u : usuarioRepository.findByNicknameContainingIgnoreCaseAndEstado(busqueda, Estado.ACTIVO)) {
+            if (!u.getId().equals(actual.getId())) {
+                lista.add(entidadDTO(u, actual));
+            }
+        }
+        return lista;
+    }
+
 
     public PerfilResponseDTO obtenerPerfil(Long id, String correo) {
         Usuario usuario = usuarioRepository.findById(id)

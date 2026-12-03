@@ -41,7 +41,7 @@ public class    UsuarioController {
     @PutMapping("/{id}")
     public ResponseEntity<PerfilResponseDTO> actualizarPerfil(
             @PathVariable Long id,
-            @RequestBody ActualizarPerfilRequestDTO requestDTO,
+            @Valid @RequestBody ActualizarPerfilRequestDTO requestDTO,
             @RequestAttribute("username") String correoValido) {
         return ResponseEntity.ok(usuarioService.actualizarPerfil(id, requestDTO, correoValido));
     }
@@ -70,5 +70,11 @@ public class    UsuarioController {
     public void dejarDeSeguir(@PathVariable Long id,
                               @RequestAttribute("username") String correo) {
         usuarioService.dejarDeSeguir(id, correo);
+    }
+
+    @GetMapping
+    public List<SeguidorResponseDTO> buscarUsuarios(@RequestParam String busqueda,
+                                                    @RequestAttribute("username") String correo) {
+        return usuarioService.buscarUsuarios(busqueda, correo);
     }
 }

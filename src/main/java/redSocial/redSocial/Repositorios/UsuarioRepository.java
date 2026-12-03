@@ -3,6 +3,7 @@ package redSocial.redSocial.Repositorios;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.modelos.Usuario;
 
 import java.util.List;
@@ -10,6 +11,8 @@ import java.util.List;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Usuario findByCorreo(String correo);
+
+    List<Usuario> findByNicknameContainingIgnoreCaseAndEstado(String nickname, Estado estado);
 
     // Para contar a los que sigo
     @Query("SELECT COUNT(s) FROM Usuario u JOIN u.seguidos s WHERE u.id = :id")
