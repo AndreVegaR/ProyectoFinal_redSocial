@@ -9,6 +9,7 @@ import redSocial.redSocial.Repositorios.LugarRepository;
 import redSocial.redSocial.dtos.CategoriaDTO;
 import redSocial.redSocial.dtos.LugarRequestDTO;
 import redSocial.redSocial.dtos.LugarResponseDTO;
+import redSocial.redSocial.exceptions.RecursoNoEncontradoException;
 import redSocial.redSocial.modelos.Categoria;
 import redSocial.redSocial.modelos.Direccion;
 import redSocial.redSocial.modelos.Lugar;
@@ -31,10 +32,17 @@ public class LugarService {
     private CategoriaRepository categoriaRepository;
 
     @Transactional(readOnly = true)
-    public List<LugarResponseDTO> listarLugares(String busqueda) {
-        List<Lugar> lugares = (busqueda != null && !busqueda.isBlank())
-                ? lugarRepository.findByNombreContainingIgnoreCase(busqueda)
-                : lugarRepository.findAll();
+    public List<LugarResponseDTO> listarLugares(String busqueda, Long categoriaId) {
+        List<Lugar> lugares;
+
+        if (categoriaId != null) {
+            lugares = lugarRepository.findByCategoriaId(categoriaId);
+        } else if (busqueda != null && !busqueda.isBlank()) {
+            lugares = lugarRepository.findByNombreContainingIgnoreCase(busqueda);
+        } else {
+            lugares = lugarRepository.findAll();
+        }
+
         return listaEntidadDTO(lugares);
     }
 
@@ -45,7 +53,7 @@ public class LugarService {
 
     private Lugar obtenerEntidadPorId(Long id) {
         return lugarRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("No se encontró el lugar con ID: " + id));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Lugar no encontrado"));
     }
 
     private void eliminarArchivo(String nombreArchivo) throws IOException {

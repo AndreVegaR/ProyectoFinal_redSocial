@@ -22,4 +22,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     List<Resena> findByUsuarioIdAndEstadoOrderByIdDesc(Long usuarioId, Estado estado);
 
     List<Resena> findByUsuarioInAndEstadoOrderByIdDesc(Set<Usuario> usuarios, Estado estado);
+
+    List<Resena> findByLugarIdAndEstadoOrderByIdDesc(Long lugarId, Estado estado);
 }

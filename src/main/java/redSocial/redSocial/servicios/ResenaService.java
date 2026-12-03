@@ -152,7 +152,17 @@ public class ResenaService {
         lugarRepository.save(lugar);
     }
 
+    public List<ResenaResponseDTO> consultarPorLugar(Long lugarId) {
+        if (!lugarRepository.existsById(lugarId)) {
+            throw new RecursoNoEncontradoException("Lugar no encontrado");
+        }
 
+        List<ResenaResponseDTO> lista = new ArrayList<>();
+        for (Resena r : resenaRepository.findByLugarIdAndEstadoOrderByIdDesc(lugarId, Estado.ACTIVO)) {
+            lista.add(entidadDTO(r));
+        }
+        return lista;
+    }
 
 
 }
