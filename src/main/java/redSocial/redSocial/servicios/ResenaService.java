@@ -17,6 +17,7 @@ import redSocial.redSocial.modelos.Resena;
 import redSocial.redSocial.modelos.Usuario;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -116,6 +117,19 @@ public class ResenaService {
         // map aplica una transformación, entonces, como itero resenia (this)
         // pasa por el métodod e entidad dto para hacerlo dto y  recolectar esos datos
         // en una lista gg
+    }
+
+    @Transactional
+    public List<ResenaResponseDTO> consultarFeed(String correo) {
+        Usuario yo = usuarioRepository.findByCorreo(correo);
+
+        List<Resena> resenas = resenaRepository.findByUsuarioInAndEstadoOrderByIdDesc(yo.getSeguidos(), Estado.ACTIVO);
+
+        List<ResenaResponseDTO> feed = new ArrayList<>();
+        for (Resena r : resenas) {
+            feed.add(entidadDTO(r));
+        }
+        return feed;
     }
 
 }

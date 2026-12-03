@@ -27,4 +27,9 @@ public class ResenaController {
     public ResenaResponseDTO crearResena(@Valid @RequestBody ResenaRequestDTO request) {
         return resenaService.crearResena(request);
     }
+
+    @GetMapping("/feed")
+    public List<ResenaResponseDTO> consultarFeed(@RequestAttribute("username") String correo) {
+        return resenaService.consultarFeed(correo);
+    }
 }

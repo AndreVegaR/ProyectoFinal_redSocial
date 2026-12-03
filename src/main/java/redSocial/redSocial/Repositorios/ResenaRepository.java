@@ -5,8 +5,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.modelos.Resena;
+import redSocial.redSocial.modelos.Usuario;
 
 import java.util.List;
+import java.util.Set;
 
 public interface ResenaRepository extends JpaRepository<Resena, Long> {
 
@@ -18,4 +20,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     long countByUsuarioIdAndEstado(Long usuarioId, Estado estado);
 
     List<Resena> findByUsuarioIdAndEstadoOrderByIdDesc(Long usuarioId, Estado estado);
+
+    List<Resena> findByUsuarioInAndEstadoOrderByIdDesc(Set<Usuario> usuarios, Estado estado);
 }
