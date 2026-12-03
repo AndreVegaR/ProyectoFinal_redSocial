@@ -1,16 +1,8 @@
 https://www.figma.com/design/ed0CYRK3cxmSPCDXn03mJg/ObregonDice?node-id=0-1&t=bkHu7naL9RnKtTSI-0
 
-Tecnologías usadas:
-Java
-Spring Boot
-SQL
-JWT
-Postman
+Tecnologías usadas: Java, Spring Boot, SQL, JWT y Postman
 
-Requisitos de instalación
-Git
-SQL 8.0
-JDK 21
+Requisitos de instalación: Git, SQL 8.0 y JDK 21
 
 Pasos de configuración
 1. Clonar el repositorio
