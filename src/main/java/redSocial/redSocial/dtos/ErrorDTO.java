@@ -7,12 +7,6 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
-/**
- * Formato estándar de las respuestas de error de la API.
- * Lo construye GlobalExceptionHandler para que el cliente
- * siempre reciba el mismo JSON cuando algo falla.
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

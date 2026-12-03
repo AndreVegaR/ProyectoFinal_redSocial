@@ -3,15 +3,11 @@ package redSocial.redSocial.Controllers;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import redSocial.redSocial.dtos.LoginRequestDTO;
 import redSocial.redSocial.dtos.LoginResponseDTO;
-import redSocial.redSocial.modelos.Usuario;
 import redSocial.redSocial.servicios.AuthService;
-import redSocial.redSocial.servicios.JwtService;
-import redSocial.redSocial.servicios.UsuarioService;
 
 import java.util.Map;
 
@@ -31,9 +27,6 @@ public class AuthController {
 
     @Autowired
     private AuthService authService;
-
-    @Autowired
-    private JwtService jwtService;
 
     @PostMapping("/sesiones")
     public ResponseEntity<LoginResponseDTO> iniciarSesion(@Valid @RequestBody LoginRequestDTO requestDTO) {
