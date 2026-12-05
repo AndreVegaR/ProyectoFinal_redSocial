@@ -6,9 +6,9 @@
     <title>Página de inicio sesión</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/styles.css">
+    <script type="module" src="../js/paginas/inicio-sesion.js"></script>
 </head>
 <body class="page-form">
-
 
 <header>
     <a class="logo">
@@ -24,7 +24,7 @@
     <!-- ESTRUCTURA DE FOMRULARIO PARA INICIO DE SESIÓN -->
 
 
-    <form action="Feed-principal-usuario.html" method="GET">
+    <form id="form-login">
         <legend> Iniciar Sesión</legend>
 
 
@@ -41,9 +41,8 @@
 
 
         <div>
-            <button type="submit" class="form-button">Ingresar</button>
+            <button type="submit" class="form-button" id="btn-ingresar">Ingresar</button>
             <p>¿No tienes cuenta? <a href="./registro.html"><span>Registrate</span></a></p>
-            <a href="feed-admin.html"><p>Temporal: ingresar como administrador</p></a>
         </div>
     </form>
 

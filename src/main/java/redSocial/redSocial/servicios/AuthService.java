@@ -20,9 +20,8 @@ public class AuthService {
 
     public LoginResponseDTO iniciarSesion(LoginRequestDTO requestDTO) {
         Usuario usuario = usuarioService.findByCorreo(requestDTO.getCorreo());
-
-        if (!usuario.getContrasenia().equals(requestDTO.getContrasenia())) {
-            throw new CredencialesInvalidasException("Correo o contraseñas incorrectos");
+        if (usuario == null || !usuario.getContrasenia().equals(requestDTO.getContrasenia())) {
+            throw new CredencialesInvalidasException("Correo o contraseña incorrectos");
         }
 
         String token = jwtService.generateToken(usuario.getCorreo());

@@ -636,7 +636,7 @@ main.contenedor-escribir-resena {
 :where(body.page-form, body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) form div {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.8rem;
     text-align: initial;
     width: 90%;
 }
