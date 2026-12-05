@@ -6,6 +6,7 @@
     <link rel="icon" type="image/png" href="../recursos/imgs/isotipo.png">
     <title>Página de registro</title>
     <link rel="stylesheet" href="../styles/styles.css">
+    <script type="module" src="../js/paginas/registro.js"></script>
 </head>
 <body class="page-form">
 
@@ -20,7 +21,7 @@
 <main>
 
     <!-- ESTRUCTURA DE FOMRULARIO PARA INICIO DE SESIÓN -->
-    <form action="inicio-sesion.html" method="GET">
+    <form id="form-registro">
         <legend> Registro</legend>
 
         <div>
@@ -59,7 +60,7 @@
         </div>
 
         <div>
-            <button type="submit" class="form-button">Registrarse</button>
+            <button type="submit" id="btn-registrarse" class="form-button">Registrarse</button>
             <p>Ya tengo cuenta <a href="./inicio-sesion.html"><span>Inicio sesión</span></a></p>
         </div>
     </form>

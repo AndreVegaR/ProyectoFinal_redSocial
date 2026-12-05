@@ -487,8 +487,7 @@
     flex-direction: column;
     gap: 1.5rem;
     width: 80%;
-    margin-top: 2rem;
-    margin-left: 55px;
+    margin: 2rem auto 0;
 }
 
 /* configuración del feed (lugares / Mi feed). De Leonel.css */
@@ -644,6 +643,7 @@ main.contenedor-escribir-resena {
 :where(body.page-form, body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) form div span {
     color: var(--colorResaltar);
     font-size: 1rem;
+    text-decoration: underline;
 }
 
 /* REVISAR: estaba repetida en aaron.css y Leonel.css */

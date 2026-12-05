@@ -20,4 +20,8 @@ export function obtenerLugares(busqueda = '', categoriaId = ''){
 
     const consulta = parametros.toString();
     return peticion(`/lugares${consulta ? '?' + consulta: ''}`);
+
+
+
+
 }
