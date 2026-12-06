@@ -2,6 +2,7 @@ package redSocial.redSocial.servicios;
 
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.UsuarioRepository;
@@ -12,6 +13,7 @@ import redSocial.redSocial.exceptions.OperacionInvalidaException;
 import redSocial.redSocial.exceptions.RecursoNoEncontradoException;
 import redSocial.redSocial.modelos.Usuario;
 import redSocial.redSocial.repositorios.ResenaRepository;
+import redSocial.redSocial.seguridad.Encriptar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +26,9 @@ public class UsuarioService {
 
     @Autowired
     private ResenaRepository resenaRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public Usuario findByCorreo(String correo) {
         return usuarioRepository.findByCorreo(correo);
@@ -41,7 +46,7 @@ public class UsuarioService {
         nuevoUsuario.setNombres(dto.getNombres());
         nuevoUsuario.setApellidos(dto.getApellidos());
         nuevoUsuario.setCorreo(dto.getCorreo());
-        nuevoUsuario.setContrasenia(dto.getContrasenia());
+        nuevoUsuario.setContrasenia(passwordEncoder.encode(dto.getContrasenia()));
         nuevoUsuario.setFecha_nacimiento(dto.getFechaNacimiento());
 
         Usuario guardado = usuarioRepository.save(nuevoUsuario);

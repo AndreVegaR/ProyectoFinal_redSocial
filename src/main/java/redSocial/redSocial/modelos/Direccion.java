@@ -15,17 +15,14 @@ import lombok.NoArgsConstructor;
 @Embeddable
 public class Direccion {
 
-    @NotBlank(message = "La calle no puede estar vacía")
     @Size(max = 100, message = "La calle no puede superar los 100 caracteres")
     @Column(nullable = false, length = 100)
     private String calle;
 
-    @NotBlank(message = "El número exterior es obligatorio")
     @Size(max = 20, message = "El número es demasiado largo")
     @Column(nullable = false, length = 20)
     private String numero;
 
-    @NotBlank(message = "La colonia no puede estar vacía")
     @Size(max = 100, message = "La colonia no puede superar los 100 caracteres")
     @Column(nullable = false, length = 100)
     private String colonia;
