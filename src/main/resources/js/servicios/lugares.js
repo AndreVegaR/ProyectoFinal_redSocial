@@ -21,3 +21,18 @@ export async function obtenerLugares(busqueda = '', categoriaId = ''){
     const consulta = parametros.toString();
     return peticion(`/lugares${consulta ? '?' + consulta: ''}`);
 }
+
+
+/**
+ * Consulta la información de un lugar en específico
+ *
+ * @param id del lugar a consultar
+ *
+ * @return lugar con su información
+ */
+export async function obtenerLugar(id){
+    if(!id){
+        throw new Error("El ID del lugar es obligatorio para consultarlo.");
+    }
+    return peticion(`/lugares/${encodeURIComponent(id)}`);
+}

@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="../recursos/imgs/isotipo.png">
-    <title>Página del lugar</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../styles/styles.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="icon" type="image/png" href="../recursos/imgs/isotipo.png">
+        <title>Página del lugar</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../styles/styles.css">
+        <script type="module" src="../js/paginas/lugar.js"></script>
+    </head>
 
 
-<body class ="page-place">
+    <body class ="page-place">
 
     <header>
         <a class="logo">
@@ -67,33 +68,27 @@
 
 
     <main>
-
         <article class="info-lugar">
 
             <header id="header-lugar">
-                <h1><span>Mc Donnald's</span></h1>
-                <img src="../recursos/imgs/mcDonnals.png" alt="Restaurante de mc donnald's" id="imagen-lugar">
+                <h1><span id="nombre-lugar"></span></h1>
+                <img id="imagen-lugar" alt="">
             </header>
 
             <section class="info-lugar-detalle">
 
                 <div id ="calificacion-lugar">
-                    <img src="../recursos/icons/fueguito.png" alt="icono de fueguito de calificacion">
-                    <img src="../recursos/icons/fueguito.png" alt="icono de fueguito de calificacion">
-                    <img src="../recursos/icons/fueguito.png" alt="icono de fueguito de calificacion">
-                    <img src="../recursos/icons/fueguito.png" alt="icono de fueguito de calificacion">
-                    <img src="../recursos/icons/fuego-apagado.png" alt="icono de fueguito de calificacion">
-                    <h2>15 Reseñas</h2>
+                    <h2 id="total-resenas"></h2>
                 </div>
 
-                <p>McDonald’s es la cadena de comida rápida más grande y reconocida del mundo. Se especializa en un servicio ultra rápido y económico con un menú estandarizado a nivel global, famoso por productos icónicos como la hamburguesa Big Mac, sus papas a la francesa, los McNuggets y el helado McFlurry.</p>
+                <p id="descripcion-lugar"></p>
                 <h3>Dirección</h3>
-                <p>Av. Miguel Alemán 931</p>
+                <p id="direccion-lugar"></p>
 
                 <div class="categoria-fila">
                     <div class="categoria-info">
                         <h3>Categoría</h3>
-                        <p><span>Restaurante</span></p>
+                        <p><span id="categoria-lugar"></span></p>
                     </div>
                     <button type="button" id="boton-reseñar" onclick="window.location.href='escribir-reseña.html'">Reseñar</button>
                 </div>
@@ -102,22 +97,7 @@
             <section class ="reseñas">
                 <h3>Reseñas</h3>
 
-                <article class="reseña">
-                    <div class="encabezado-usuario">
-                        <a href="perfil.html"><img src="../recursos/imgs/perrolengua.png" alt="perro lengua" class ="foto-perfil"></a>
-                        <h3>@briaan67</h3>
-                        <div class="calificacion-usuario-lugar">
-                            <img src="../recursos/icons/fueguito.png" alt="icono de fueguito de calificacion">
-                            <img src="../recursos/icons/fuego-apagado.png" alt="icono de fueguito de calificacion">
-                            <img src="../recursos/icons/fuego-apagado.png" alt="icono de fueguito de calificacion">
-                            <img src="../recursos/icons/fuego-apagado.png" alt="icono de fueguito de calificacion">
-                            <img src="../recursos/icons/fuego-apagado.png" alt="icono de fueguito de calificacion">
-                            <h3>12 sep, 2026</h3>
-                        </div>
-                    </div>
-
-                    <p>¡Pésimo servicio! Tardaron más de 20 minutos en darme una simple orden y, para colmo, cuando me entregaron la bolsa la comida estaba completamente helada. Las papas parecían de cartón aguado, se les olvidó ponerme los McNuggets que pagué y, como siempre, la máquina de helados "estaba fuera de servicio". Le reclamé a la cajera y me atendió con una cara de amargada fatal, como si me estuviera haciendo un favor. Tiré mi dinero a la basura, no vuelvo jamás.</p>
-                </article>
+                <div id="contenedor-resenas"></div>
 
             </section>
 
@@ -125,9 +105,9 @@
 
     </main>
 
-<footer class="footer-desk">
-    <p><span>Copyright 2026 ObregonDice</span></p>
-</footer>
+    <footer class="footer-desk">
+        <p><span>Copyright 2026 ObregonDice</span></p>
+    </footer>
 
 </body>
 </html>

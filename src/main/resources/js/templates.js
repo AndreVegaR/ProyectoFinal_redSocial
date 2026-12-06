@@ -4,7 +4,7 @@
 
 
 /**
- * Estas tarjetas se van a cargar en el el feed principal en el articulo llamado
+ * Estas tarjetas se van a cargar en el feed principal en el articulo llamado
  * contenedor-tarjetas-lugares
  * @param lugar
  * @returns {string}
@@ -28,10 +28,8 @@ export const tarjetaLugar = (lugar) => `
 
 /** Mensaje cuando el buscador no encuentra nada. */
 export const NoResultado = () => `
-    <div class="loader">Al parecer los lugares son el one piece... no hemos encontrado nada</div>
+    <div class="loader">Al parecer los lugares son el one piece... no hemos encontrado nada (el.... el one piece...???.. el del toke...??)</div>
 `;
-
-console.log("mi-feed.js cargado");
 
 // Meses
 const MESES_FEED = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -127,5 +125,64 @@ export function tarjetaResenaFeed(resena) {
                 <p>${comentario}</p>
             </article>
         </a>
+    `;
+}
+
+/**
+ * Da formato a fecha
+ *
+ * @param fecha de la reseña
+ *
+ * @return fecha con el formato para mostrar
+ */
+function formatearFecha(fecha) {
+    const esSoloFecha = typeof fecha === "string" && fecha.length === 10;
+    const objetoFecha = new Date(esSoloFecha ? `${fecha}T00:00:00` : fecha);
+    const mes = MESES_FEED[objetoFecha.getMonth()].toLowerCase();
+
+    return `${objetoFecha.getDate()} ${mes}, ${objetoFecha.getFullYear()}`;
+}
+
+/**
+ * Genera los fueguitos de la calificación promedio de un lugar. Redondea
+ * el promedio al entero más cercano, porque cada fueguito es completo
+ *
+ * @param promedio de calificación, de 0 a 5
+ *
+ * @return cadena HTML con los iconos
+ */
+export function fuegosLugar(promedio) {
+    return fuegosCalificacion(Math.round(promedio));
+}
+
+/**
+ * Genera el HTML de la tarjeta de una reseña en la página del lugar:
+ * usuario, calificación, fecha y comentario
+ *
+ * @param resena
+ *
+ * @return cadena HTML de la reseña
+ */
+export function tarjetaResena(resena) {
+    const usuario = escaparHtml(resena.usuario);
+    const foto = escaparHtml(resena.fotoPerfil);
+    const comentario = escaparHtml(resena.comentario);
+
+    const fuegos = fuegosCalificacion(resena.calificacion);
+    const fecha = formatearFecha(resena.fecha);
+
+    return `
+        <article class="reseña">
+            <div class="encabezado-usuario">
+                <a href="perfil.html"><img src="${foto}" alt="foto de perfil de ${usuario}" class="foto-perfil"></a>
+                <h3>@${usuario}</h3>
+                <div class="calificacion-usuario-lugar">
+                    ${fuegos}
+                    <h3>${fecha}</h3>
+                </div>
+            </div>
+
+            <p>${comentario}</p>
+        </article>
     `;
 }
