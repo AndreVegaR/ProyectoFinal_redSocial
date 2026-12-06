@@ -4,7 +4,7 @@
 
 
 
-import {exigirSesion} from '../sesion.js';
+import {exigirSesion} from "../sesion.js";
 import {obtenerLugares} from "../servicios/lugares.js";
 import {NoResultado, tarjetaLugar} from "../templates.js";
 // variable que funcionará para obtener los lugares
@@ -43,7 +43,7 @@ async function cargarLugares() {
         pintarLugares(listaLugares);
 
     } catch (error) {
-        window.alert(error);
+        window.alert(error.message);
     }
 }
 
@@ -54,7 +54,7 @@ async function cargarLugares() {
 function pintarLugares(lugares) {
 
     if (lugares.length === 0) {
-        contenedorLugares.innerHTML = NoResultado;
+        contenedorLugares.innerHTML = NoResultado();
         return;
     }
 
