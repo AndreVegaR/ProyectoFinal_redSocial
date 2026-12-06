@@ -5,7 +5,7 @@
 
 import {peticion} from "./cliente-http.js";
 
-export function obtenerLugares(busqueda = '', categoriaId = ''){
+export async function obtenerLugares(busqueda = '', categoriaId = ''){
 
     const parametros = new URLSearchParams();
 
@@ -20,8 +20,4 @@ export function obtenerLugares(busqueda = '', categoriaId = ''){
 
     const consulta = parametros.toString();
     return peticion(`/lugares${consulta ? '?' + consulta: ''}`);
-
-
-
-
 }

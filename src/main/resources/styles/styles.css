@@ -1472,6 +1472,9 @@ dialog button {
         margin-top: 3rem;
         bottom: 0;
         color: var(--colorPlaceholder);
+        span{
+            opacity: .60;
+        }
     }
 
 
