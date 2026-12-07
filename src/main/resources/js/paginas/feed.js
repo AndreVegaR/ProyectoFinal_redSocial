@@ -10,7 +10,12 @@ import {NoResultado, tarjetaLugar} from "../templates.js";
 // variable que funcionará para obtener los lugares
 let listaLugares;
 
+// variable para obtener la calificacion que seleccionaron
+let calificacionSeleccionada = 0;
+
 const contenedorLugares = document.getElementById("contenedor-tarjetas-lugares");
+
+const obtenerCalificacion = document.querySelectorAll(".calificacion , .fuegos-desktop");
 
 // en este caso como se va a cargar al meterme a esta pagina, al documento le agrego al even lsitener
 
@@ -29,6 +34,18 @@ document.addEventListener("DOMContentLoaded", async () => {
             verDetallesLugar(tarjeta)
         }
     })
+})
+
+//el documento mete un event listener cuando caraga la pagina
+document.addEventListener("DOMContentLoaded", async () => {
+
+    obtenerCalificacion.forEach(contenedor => {
+        contenedor.addEventListener("click", (evento) => {
+            seleccionarCalificacion(evento);
+        })
+    })
+
+
 })
 
 /**
@@ -63,4 +80,56 @@ function pintarLugares(lugares) {
 
 function verDetallesLugar(id) {
     console.log('Lugar seleccionado:', id);   //Ya no le moveré, ganaron...
+}
+
+// guarda la calificacion seleccionada
+function seleccionarCalificacion(evento) {
+    // Aqui tomamos solo los eventos en los que se selecciono una imagen
+    if(evento.target.tagName !== "IMG") return;
+
+    // toma el numero que tiene la imagen por ejemplo fuego_1 toma el 1
+    const valorSeleccionado = Number(evento.target.alt.split("_")[1]);
+
+    //Aqui compara si selecciono el mismo para quitar la calificacion
+    if(calificacionSeleccionada === valorSeleccionado){
+        calificacionSeleccionada = 0;
+    } else{
+        calificacionSeleccionada = valorSeleccionado;
+    }
+
+    actualizarCalificacionVista();
+    filtarLugares();
+}
+
+//Lo que hace es actualizar los fueguitos cuando selecciona
+function actualizarCalificacionVista() {
+    obtenerCalificacion.forEach(contenedor => {
+        const imagenes = contenedor.querySelectorAll("img");
+
+        imagenes.forEach((img,indice) => {
+            const numeroFuego = indice + 1;
+
+            if(calificacionSeleccionada > 0 && numeroFuego <= calificacionSeleccionada){
+                img.src = "../recursos/icons/fueguito.png";
+            }else{
+                img.src = "../recursos/icons/fuego-apagado.png";
+            }
+        });
+    });
+}
+
+// filtra los lugares según los fueguitos seleccionados (actualizar)
+function filtarLugares(){
+
+    // si no hay ninguno seleccionado muestra todos
+    if(calificacionSeleccionada === 0){
+        pintarLugares(listaLugares);
+        return;
+    }
+
+    const filtrados = listaLugares.filter((lugar) => {
+        return Math.round(lugar.calificacionPromedio) === calificacionSeleccionada;
+    });
+
+    pintarLugares(filtrados);
 }
