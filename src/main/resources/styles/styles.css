@@ -1436,6 +1436,11 @@ dialog button {
     font-weight: normal;
 }
 
+.loader{
+    width: 250px;
+    margin-inline: auto;
+    grid-column: 1 / -1; /* primer intento de centrarlo*/
+}
 /* ==================================================================
    MEDIA QUERIES (al final para que ganen a las reglas base)
    ================================================================== */
