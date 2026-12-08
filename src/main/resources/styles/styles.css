@@ -647,9 +647,13 @@ main.contenedor-escribir-resena {
 }
 
 /* REVISAR: estaba repetida en aaron.css y Leonel.css */
-:where(body.page-form, body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) form div p {
-    text-align: center;
-    margin-bottom: 3rem;
+:where(body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) button {
+    background: var(--colorBoton);
+}
+
+:where(body:has(.usuarioContenedor)) button.btn-siguiendo {
+    background: var(--colorInput);
+    color: var(--colorTexto);
 }
 
 /* configuración de la página del lugar. De aaron.css */
@@ -1543,7 +1547,7 @@ dialog button {
     }
 
     /* 2. Convierte el enlace <a> en un bloque centrado */
-    .usuarioContenedorInferior > a {
+    .usuarioContenedorInferior  a {
         display: flex;
         justify-content: center;
         width: 100%;

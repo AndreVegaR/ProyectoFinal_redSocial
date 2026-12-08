@@ -186,3 +186,33 @@ export function tarjetaResena(resena) {
         </article>
     `;
 }
+
+export function tarjetaUsuario(usuario) {
+    const textoBoton = usuario.siguiendo ? "Dejar de seguir" : "Seguir";
+    const claseExtra = usuario.siguiendo ? "btn-siguiendo" : "";
+
+    return `
+        <article class="tarjeta tarjetaUsuario">
+            <img class="pfp" src="${usuario.fotoPerfil || "../recursos/imgs/pfp_brian.png"}" alt="Foto de ${usuario.nickname}">
+            <p>@${usuario.nickname}</p>
+            <button type="button" class="btn-seguir-usuario ${claseExtra}" data-id="${usuario.id}">
+                ${textoBoton}
+            </button>
+        </article>
+    `;
+
+}
+
+export function tarjetaResenaPerfil(resena) {
+    return `
+        <a href="lugar.html?id=${resena.lugarId}">
+            <article class="tarjetaAndre reseniaPerfil">
+                <div class="articuloCabeza">
+                    <h2>${resena.nombreLugar}</h2>
+                    <p>${resena.fecha}</p>
+                </div>
+                <p>${resena.texto}</p>
+            </article>
+        </a>
+    `;
+}
