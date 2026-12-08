@@ -4,9 +4,10 @@
 
 
 
-import {exigirSesion} from "../sesion.js";
+import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugares} from "../servicios/lugares.js";
 import {NoResultado, tarjetaLugar} from "../templates.js";
+import {logout} from "../config.js";
 // variable que funcionará para obtener los lugares
 let listaLugares;
 
@@ -34,6 +35,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             verDetallesLugar(tarjeta)
         }
     })
+
+    // para el cierre de sesión
+    if (logout) {
+        logout.addEventListener("click", () => {
+            cerrarSesion();
+        });
+    }
 })
 
 //el documento mete un event listener cuando caraga la pagina

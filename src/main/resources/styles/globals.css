@@ -217,13 +217,17 @@ button a {
 }
 
 .tarjeta,
-.fuegos-desktop{
+.fuegos-desktop,
+.tarjeta-feed,
+.tarjeta-resena-detalle{
     transition: 0.3s all;
     transform: translate(2px);
     cursor: pointer;
 }
 
-.tarjeta:hover{
+.tarjeta:hover,
+.tarjeta-feed:hover,
+.tarjeta-resena-detalle:hover{
     transform: translate(0,-1px);
     filter: brightness(.9);
 }
@@ -232,6 +236,7 @@ button a {
 .interactuable,
 .activa{
     transition: 0.2s all;
+    cursor: pointer;
 }
 
 .dropdown:hover,
