@@ -215,3 +215,12 @@ button a {
     text-decoration: none;
     color: #FFFFFF;
 }
+
+.tarjeta{
+    transition: 0.2s all;
+    transform: translate(3px);
+}
+
+.tarjeta:hover{
+    transform: translate(0,-3px);
+}
