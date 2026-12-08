@@ -1,1 +1,0 @@
-// hola juan no hice esto porque necesita validar a qué usuarios sigue, lolcito xd, confio en ti john

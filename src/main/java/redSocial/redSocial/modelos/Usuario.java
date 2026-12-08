@@ -25,7 +25,6 @@ public class Usuario extends Cuenta{
     @Column(nullable = false)
     private Estado estado = Estado.ACTIVO;
 
-    @Size(max = 255, message = "La URL de la imagen es demasiado larga")
     @Column(name = "fotoPerfil", length = 255)
     private String fotoPerfil;
 
@@ -40,10 +39,6 @@ public class Usuario extends Cuenta{
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Resena> resenas = new ArrayList<>();
 
-    // Le agregué esto para las descripciones de perfil que tienen las personas
-    // pq vi que no lo tenía cambio añadido el miercoles
-    @Size(max = 255, message = "La descripción no puede superar los 255 caracteres")
     @Column(length = 255)
     private String descripcion;
-
 }

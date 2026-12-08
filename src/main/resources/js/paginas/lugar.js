@@ -4,7 +4,7 @@
  *
  */
 
-import {exigirSesion} from "../sesion.js";
+import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugar} from "../servicios/lugares.js";
 import {consultarResenasLugar} from "../servicios/resenas.js";
 import {fuegosLugar, NoResultado, tarjetaResena} from "../templates.js";
@@ -21,6 +21,7 @@ const imagenLugar = document.getElementById("imagen-lugar");
 const descripcionLugar = document.getElementById("descripcion-lugar");
 const direccionLugar = document.getElementById("direccion-lugar");
 const categoriaLugar = document.getElementById("categoria-lugar");
+const btnLogout = document.getElementById("logout");
 
 // elementos donde se pinta la calificación y las reseñas
 const calificacionLugar = document.getElementById("calificacion-lugar");
@@ -32,8 +33,16 @@ document.addEventListener("DOMContentLoaded", iniciarPagina);
 
 /** Punto de entrada de la página: exige sesión, obtiene el id del lugar y carga sus datos. */
 async function iniciarPagina() {
-    // Exige que el usuario esté logueado
     exigirSesion();
+
+    // Conecta el botón de cerrar sesión
+    if (btnLogout) {
+        btnLogout.addEventListener("click", (e) => {
+            e.preventDefault();
+            cerrarSesion();
+        });
+    }
+
     idLugar = obtenerIdLugar();
     if (!idLugar) {
         window.alert("No se indicó qué lugar se quiere consultar.");
