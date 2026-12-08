@@ -8,11 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import redSocial.redSocial.dtos.AdministradorDTO;
-import redSocial.redSocial.service.CategoriaService;
 import redSocial.redSocial.service.CuentaService;
-import redSocial.redSocial.service.LugarService;
-
-import java.util.List;
 
 /**
  * Controlador de autenticación.
@@ -24,29 +20,34 @@ public class AuthController {
     @Autowired
     private CuentaService cuentaService;
 
+    @GetMapping({"/inicio-sesion", "/admin/inicio-sesion"})
+    public String mostrarLogin() {
+        return "inicio-sesion";
+    }
+
     @PostMapping("/inicio-sesion")
     public String procesarLogin(@RequestParam("correo") String correo,
                                 @RequestParam("contrasenia") String contrasenia,
                                 Model modelo,
-                                HttpSession session){
+                                HttpSession session) {
 
         AdministradorDTO admin = cuentaService.autentificarCuenta(correo, contrasenia);
 
-        if(admin != null){
-            // para este punto esto es necesario para guardar quién es la persona
+        if (admin != null) {
+            // Para este punto esto es necesario para guardar quién es la persona
             session.setAttribute("admin_id", admin.getId());
 
-            // patrón PRG  q es (post, redirect, get)
+            // Patrón PRG (post, redirect, get)
             return "redirect:/feed-admin";
-        }else{
-            modelo.addAttribute("error", "Credencial inválida. Intentalo nuevamente.");
+        } else {
+            modelo.addAttribute("error", "Credencial inválida. Inténtalo nuevamente.");
             return "inicio-sesion";
         }
     }
 
     // LOGOUT
     @GetMapping("/logout")
-    public String logout(HttpSession sesion){
+    public String logout(HttpSession sesion) {
         sesion.invalidate();
         return "redirect:/";
     }

@@ -3,12 +3,10 @@ package redSocial.redSocial.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import redSocial.redSocial.model.Usuario;
+import redSocial.redSocial.service.LugarService;
+import redSocial.redSocial.service.ResenaService;
 import redSocial.redSocial.service.UsuarioService;
 
 import java.util.List;
@@ -20,37 +18,36 @@ public class UsuarioController {
     @Autowired
     private UsuarioService usuarioService;
 
+    @Autowired
+    private LugarService lugarService;
+
+    @Autowired
+    private ResenaService resenaService;
+
     @GetMapping
     public String listarUsuarios(
             @RequestParam(name = "buscador", required = false) String nickname,
             Model model) {
 
-        List<Usuario> usuarios;
-
-        if (nickname != null && !nickname.isBlank()) {
-            usuarios = usuarioService.consultarUsuariosNickname(nickname);
-        } else {
-            usuarios = usuarioService.consultarUsuariosActivos();
-        }
+        List<Usuario> usuarios = (nickname != null && !nickname.isBlank())
+                ? usuarioService.consultarUsuariosNickname(nickname)
+                : usuarioService.consultarUsuariosActivos();
 
         model.addAttribute("usuarios", usuarios);
+        model.addAttribute("lugares", lugarService.obtenerLugaresMasResenados());
+        model.addAttribute("totalResenas", resenaService.contarResenasActivas());
+        model.addAttribute("promedioGeneral", resenaService.obtenerPromedioGeneral());
         model.addAttribute("busquedaActual", nickname);
 
         return "metricas";
     }
 
-    /**
-     * Deshabilita un usuario por su ID.
-     */
     @PostMapping("/{id}/deshabilitar")
     public String deshabilitarUsuario(@PathVariable Long id) {
         usuarioService.deshabilitarUsuario(id);
         return "redirect:/admin/metricas";
     }
 
-    /**
-     * Habilita un usuario por su ID.
-     */
     @PostMapping("/{id}/habilitar")
     public String habilitarUsuario(@PathVariable Long id) {
         usuarioService.habilitarUsuario(id);

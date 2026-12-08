@@ -23,12 +23,12 @@
             <section class="cantidadMetricas">
                 <div class="cuadritoMetricas">
                     <legend>Reseñas</legend>
-                    <h3>15</h3>
+                    <h3 th:text="${totalResenas ?: 0}">0</h3>
                 </div>
 
                 <div class="cuadritoMetricas">
                     <legend>Promedio</legend>
-                    <h3>4 (300 reseñas)</h3>
+                    <h3 th:text="${(promedioGeneral ?: 0.0) + ' (' + (totalResenas ?: 0) + ' reseñas)'}">0.0 (0 reseñas)</h3>
                 </div>
             </section>
 
@@ -36,18 +36,19 @@
             <section class="masReseniados">
                 <h1>Más reseñados</h1>
 
-                <!-- Lugar reseñado -->
-                <article class="tarjeta">
-                    <h3>Mc Donalds's</h3>
+                <!-- Lugar reseñado dinámico -->
+                <article class="tarjeta" th:each="lugar : ${lugares}">
+                    <h3 th:text="${lugar.nombre}">Nombre del lugar</h3>
                     <div class="calificacion-tarjeta">
-                        <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_1">
-                        <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_2">
-                        <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_3">
-                        <img src="../recursos/icons/fuego-apagado.png" th:src="@{/recursos/icons/fuego-apagado.png}" alt="fuego_4">
-                        <img src="../recursos/icons/fuego-apagado.png" th:src="@{/recursos/icons/fuego-apagado.png}" alt="fuego_5">
-                        <h3 class="numero-resenas">15</h3>
+                        <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                            <img th:src="${i <= ((lugar.calificacionPromedio ?: 0) + 0.5)} ? @{/recursos/icons/fueguito.png} : @{/recursos/icons/fuego-apagado.png}"
+                                 th:alt="'fuego_' + ${i}">
+                        </th:block>
+                        <h3 class="numero-resenas"
+                            th:text="${lugar.resenas != null ? #lists.size(lugar.resenas.?[estado.name() == 'ACTIVO']) : 0}">0</h3>
                     </div>
-                    <img src="../recursos/imgs/mcdonals.png" th:src="@{/recursos/imgs/mcdonals.png}">
+                    <img th:src="${lugar.imagenUrl != null and !#strings.isEmpty(lugar.imagenUrl)} ? @{/recursos/imgs/{img}(img=${lugar.imagenUrl})} : @{/recursos/imgs/mcdonals.png}"
+                         th:alt="${lugar.nombre}">
                 </article>
             </section>
 
@@ -58,20 +59,20 @@
                 <!-- Un solo article que se repite por cada usuario -->
                 <article class="tarjetaAndre tarjetaUsuario" th:each="usuario : ${usuarios}">
                     <img class="pfp"
-                         th:src="${usuario.fotoPerfil != null and !#strings.isEmpty(usuario.fotoPerfil)} ? @{${usuario.fotoPerfil}} : @{/recursos/imgs/mcdonals.png}"
+                         th:src="${usuario.fotoPerfil != null and !#strings.isEmpty(usuario.fotoPerfil)} ? (${#strings.startsWith(usuario.fotoPerfil, '/')} ? @{${usuario.fotoPerfil}} : @{/recursos/imgs/{img}(img=${usuario.fotoPerfil})}) : @{/recursos/imgs/mcdonals.png}"
                          th:alt="${usuario.nickname}">
 
-                    <h3 th:text="'@' + ${usuario.nickname} + ' (' + ${#lists.size(usuario.resenas)} + ')'">
+                    <h3 th:text="'@' + ${usuario.nickname} + ' (' + ${usuario.resenas != null ? #lists.size(usuario.resenas) : 0} + ')'">
                         @usuario (0)
                     </h3>
 
-                    <form th:if="${usuario.estado.name() == 'ACTIVO'}"
+                    <form th:if="${usuario.estado != null and usuario.estado.name() == 'ACTIVO'}"
                           th:action="@{/admin/metricas/{id}/deshabilitar(id=${usuario.id})}"
                           method="post" style="display: contents;">
                         <button type="submit">Deshabilitar</button>
                     </form>
 
-                    <form th:if="${usuario.estado.name() == 'INACTIVO'}"
+                    <form th:if="${usuario.estado != null and usuario.estado.name() == 'INACTIVO'}"
                           th:action="@{/admin/metricas/{id}/habilitar(id=${usuario.id})}"
                           method="post" style="display: contents;">
                         <button type="submit">Habilitar</button>
@@ -87,9 +88,9 @@
                 <h1>Métricas</h1>
 
                 <div class="filtrosEscritorio">
-                    <!-- Buscador manteniendo la estructura original para no romper el CSS -->
+                    <!-- Buscador apuntando a /admin/panelMetricas -->
                     <div class="buscadorEscritorio">
-                        <form th:action="@{/admin/metricas}" method="get" style="display: contents;">
+                        <form th:action="@{/admin/panelMetricas}" method="get" style="display: contents;">
                             <input type="text" id="buscador-escritorio" name="buscador"
                                    th:value="${busquedaActual}" placeholder="Buscar">
                             <button class="botonLupaEscritorio" type="submit">
@@ -139,45 +140,24 @@
                 <section class="panelEscritorio masReseniadosEscritorio">
                     <h2>Más reseñados</h2>
 
-                    <!-- Lugar reseñado -->
-                    <article class="lugarEscritorio">
-                        <h3>Dogos el chapo</h3>
+                    <!-- Lugar reseñado dinámico -->
+                    <article class="lugarEscritorio" th:each="lugar : ${lugares}">
+                        <h3 th:text="${lugar.nombre}">Nombre del lugar</h3>
                         <div class="datosLugarEscritorio">
-                            <img class="fotoLugarEscritorio" src="../recursos/imgs/dogos.png" th:src="@{/recursos/imgs/dogos.png}" alt="Dogos el chapo">
+                            <img class="fotoLugarEscritorio"
+                                 th:src="${lugar.imagenUrl != null and !#strings.isEmpty(lugar.imagenUrl)} ? @{/recursos/imgs/{img}(img=${lugar.imagenUrl})} : @{/recursos/imgs/dogos.png}"
+                                 th:alt="${lugar.nombre}">
                             <div class="cuadroDatoEscritorio">
                                 <h4>Reseñas</h4>
-                                <p>250</p>
+                                <p th:text="${lugar.resenas != null ? #lists.size(lugar.resenas.?[estado.name() == 'ACTIVO']) : 0}">0</p>
                             </div>
                             <div class="cuadroDatoEscritorio">
                                 <h4>Promedio</h4>
                                 <div class="fuegosEscritorio">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_1">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_2">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_3">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_4">
-                                    <img src="../recursos/icons/fuego-apagado.png" th:src="@{/recursos/icons/fuego-apagado.png}" alt="fuego_5">
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Lugar reseñado -->
-                    <article class="lugarEscritorio">
-                        <h3>Mc Donnald's</h3>
-                        <div class="datosLugarEscritorio">
-                            <img class="fotoLugarEscritorio" src="../recursos/imgs/mcdonals.png" th:src="@{/recursos/imgs/mcdonals.png}" alt="Mc Donnald's">
-                            <div class="cuadroDatoEscritorio">
-                                <h4>Reseñas</h4>
-                                <p>130</p>
-                            </div>
-                            <div class="cuadroDatoEscritorio">
-                                <h4>Promedio</h4>
-                                <div class="fuegosEscritorio">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_1">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_2">
-                                    <img src="../recursos/icons/fueguito.png" th:src="@{/recursos/icons/fueguito.png}" alt="fuego_3">
-                                    <img src="../recursos/icons/fuego-apagado.png" th:src="@{/recursos/icons/fuego-apagado.png}" alt="fuego_4">
-                                    <img src="../recursos/icons/fuego-apagado.png" th:src="@{/recursos/icons/fuego-apagado.png}" alt="fuego_5">
+                                    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                                        <img th:src="${i <= ((lugar.calificacionPromedio ?: 0) + 0.5)} ? @{/recursos/icons/fueguito.png} : @{/recursos/icons/fuego-apagado.png}"
+                                             th:alt="'fuego_' + ${i}">
+                                    </th:block>
                                 </div>
                             </div>
                         </div>
@@ -191,25 +171,25 @@
 
                         <article class="usuarioEscritorio" th:each="usuario : ${usuarios}">
 
-                            <!-- Usa fotoPerfil (con imagen de respaldo que sí existe en /recursos/imgs/) -->
+                            <!-- Usa fotoPerfil (soporta ruta completa o solo nombre de archivo) -->
                             <img class="fotoUsuarioEscritorio"
-                                 th:src="${usuario.fotoPerfil != null and !#strings.isEmpty(usuario.fotoPerfil)} ? @{${usuario.fotoPerfil}} : @{/recursos/imgs/mcdonals.png}"
+                                 th:src="${usuario.fotoPerfil != null and !#strings.isEmpty(usuario.fotoPerfil)} ? (${#strings.startsWith(usuario.fotoPerfil, '/')} ? @{${usuario.fotoPerfil}} : @{/recursos/imgs/{img}(img=${usuario.fotoPerfil})}) : @{/recursos/imgs/mcdonals.png}"
                                  th:alt="${usuario.nickname}">
 
                             <!-- Muestra @nickname y el total de reseñas -->
-                            <h3 th:text="'@' + ${usuario.nickname} + ' (' + ${#lists.size(usuario.resenas)} + ')'">
+                            <h3 th:text="'@' + ${usuario.nickname} + ' (' + ${usuario.resenas != null ? #lists.size(usuario.resenas) : 0} + ')'">
                                 @usuario (0)
                             </h3>
 
                             <!-- Botón para deshabilitar -->
-                            <form th:if="${usuario.estado.name() == 'ACTIVO'}"
+                            <form th:if="${usuario.estado != null and usuario.estado.name() == 'ACTIVO'}"
                                   th:action="@{/admin/metricas/{id}/deshabilitar(id=${usuario.id})}"
                                   method="post" style="display: contents;">
                                 <button type="submit" class="botonGestionarEscritorio">Deshabilitar</button>
                             </form>
 
                             <!-- Botón para habilitar -->
-                            <form th:if="${usuario.estado.name() == 'INACTIVO'}"
+                            <form th:if="${usuario.estado != null and usuario.estado.name() == 'INACTIVO'}"
                                   th:action="@{/admin/metricas/{id}/habilitar(id=${usuario.id})}"
                                   method="post" style="display: contents;">
                                 <button type="submit" class="botonGestionarEscritorio">Habilitar</button>

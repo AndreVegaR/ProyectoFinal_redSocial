@@ -92,4 +92,8 @@ public class LugarService {
 
         return nombreArchivo;
     }
+
+    public List<Lugar> obtenerLugaresMasResenados() {
+        return lugarRepository.findAllOrderByResenasActivasDesc();
+    }
 }

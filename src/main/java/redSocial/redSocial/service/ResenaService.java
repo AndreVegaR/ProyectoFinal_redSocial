@@ -19,4 +19,13 @@ public class ResenaService {
             resenaRepository.save(resena);
         }
     }
+
+    public long contarResenasActivas() {
+        return resenaRepository.countByEstado(Estado.ACTIVO);
+    }
+
+    public double obtenerPromedioGeneral() {
+        double promedio = resenaRepository.calcularPromedioCalificacionActivas();
+        return Math.round(promedio * 10.0) / 10.0; // Ej. 4.3
+    }
 }
