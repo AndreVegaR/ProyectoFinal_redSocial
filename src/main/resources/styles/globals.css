@@ -205,8 +205,8 @@ button {
 /* REVISAR: el efecto hover venía de aaron.css, ahora aplica a todos los botones */
 button:hover {
     transform: translateY(-3px);
-    transition-duration: 0.2s;
-
+    transition-duration: 0.3s;
+    filter: brightness(.9);
 }
 
 /* REVISAR: venía de styleAdmin.css, ahora aplica a cualquier <a> dentro de un botón
@@ -216,11 +216,29 @@ button a {
     color: #FFFFFF;
 }
 
-.tarjeta{
-    transition: 0.2s all;
-    transform: translate(3px);
+.tarjeta,
+.fuegos-desktop{
+    transition: 0.3s all;
+    transform: translate(2px);
+    cursor: pointer;
 }
 
 .tarjeta:hover{
-    transform: translate(0,-3px);
+    transform: translate(0,-1px);
+    filter: brightness(.9);
 }
+
+.dropdown,
+.interactuable,
+.activa{
+    transition: 0.2s all;
+}
+
+.dropdown:hover,
+.interactuable:hover,
+.activa:hover,
+.fuegos-desktop:hover{
+    filter: brightness(0.8);
+}
+
+
