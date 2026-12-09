@@ -25,7 +25,7 @@ export const tarjetaLugar = (lugar) => `
 
 /** Mensaje cuando el buscador no encuentra nada. */
 export const NoResultado = () => `
-    <div class="loader">Al parecer los lugares son el one piece... no hemos encontrado nada (el.... el one piece...???.. el del toke...??)</div>
+    <div class="loader">Vaya... No se han encontrado elementos que coincidan con su busqueda.</div>
 `;
 
 // Meses
@@ -215,7 +215,17 @@ export function tarjetaUsuario(usuario) {
     `;
 }
 
+export function tarjetaUsuarioBuscador(usuario){
+    const textoBoton = usuario.siguiendo ? "Siguiendo" : "Seguir";
 
+    return `            
+            <div class="tarjeta-usuario">
+                <img src="../recursos/imgs/${usuario.fotoPerfil}" alt="Foto de: ${usuario.nickname}">
+                <p>${usuario.nickname}</p>
+                <button>${textoBoton}</button>
+            </div>
+`
+}
 /**
  * Esta funcion nos ayuda a generar las tarjetas de las reseñas que hizo un usuario
  * y esas reseñas se muestran en su perfil
@@ -285,8 +295,8 @@ export function renderizarHeader({paginaActiva = "", mostrarFiltros = true} = {}
 
                 ${mostrarFiltros ? `
                 <div class="pestanas-desktop">
-                    <a href="#" class="activa">Lugares</a>
-                    <a href="#" class="interactuable">Usuarios</a>
+                    <a href="#" class="activa" id="pestana-lugares">Lugares</a>
+                    <a href="#" class="interactuable" id="pestana-usuarios">Usuarios</a>
                 </div>
 
                 <div class="filtros-desktop">
