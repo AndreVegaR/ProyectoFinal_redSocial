@@ -1,5 +1,5 @@
 import {exigirSesion, obtenerUsuario} from "../sesion.js";
-import {PerfilVacio, tarjetaUsuario, tarjetaResenaPerfil} from "../templates.js";
+import {PerfilVacio, tarjetaUsuario, tarjetaResenaPerfil, renderizarHeader} from "../templates.js";
 import {obtenerPerfil, obtenerSeguidores, obtenerSeguidos, seguir, dejarDeSeguir, obtenerResenasUsuario} from "../servicios/usuarios.js";
 
 //Variables para guardar el perfil que se esta viendo
@@ -33,6 +33,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (!idPerfil) {
         return;
+    }
+
+    // Inyecta el header
+    const header = document.getElementById("main-header");
+    if (header) {
+        header.innerHTML = renderizarHeader({});
     }
 
     await cargarPerfil();

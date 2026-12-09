@@ -6,7 +6,7 @@
 
 import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugares} from "../servicios/lugares.js";
-import {NoResultado, tarjetaLugar} from "../templates.js";
+import {NoResultado, tarjetaLugar, renderizarHeader} from "../templates.js";
 import {logout} from "../config.js";
 // variable que funcionará para obtener los lugares
 let listaLugares;
@@ -22,19 +22,29 @@ const obtenerCalificacion = document.querySelectorAll(".calificacion , .fuegos-d
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+    // Inyecta el header
+    const header = document.getElementById("main-header");
+    if (header) {
+        header.innerHTML = renderizarHeader({
+            paginaActiva: "inicio",
+            mostrarFiltros: true
+        });
+    }
+
+
     // se exige que esté logueado
     exigirSesion();
 
-    // poner en espera hasta quye obtenga lsod atos
+    // poner en espera hasta que obtenga los datos
     await cargarLugares();
 
-    // cuando se interacté conel contenedor de lugares
-    contenedorLugares.addEventListener("click",  (evento) => {
+    // 1. Aquí va el listener, y le pasamos tarjeta.dataset.id
+    contenedorLugares.addEventListener("click", (evento) => {
         const tarjeta = evento.target.closest('.tarjeta');
-        if(tarjeta){
-            verDetallesLugar(tarjeta)
+        if (tarjeta) {
+            verDetallesLugar(tarjeta.dataset.id);
         }
-    })
+    });
 
     // para el cierre de sesión
     if (logout) {
@@ -42,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             cerrarSesion();
         });
     }
-})
+});
 
 //el documento mete un event listener cuando caraga la pagina
 document.addEventListener("DOMContentLoaded", async () => {
@@ -87,7 +97,8 @@ function pintarLugares(lugares) {
 }
 
 function verDetallesLugar(id) {
-    console.log('Lugar seleccionado:', id);   //Ya no le moveré, ganaron...
+    if (!id) return;
+    window.location.href = `lugar.html?id=${encodeURIComponent(id)}`;
 }
 
 // guarda la calificacion seleccionada

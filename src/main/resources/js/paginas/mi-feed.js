@@ -1,6 +1,7 @@
 import {consultarFeed} from "../servicios/resenas.js";
 import {obtenerSeguidos} from "../servicios/usuarios.js";
-import {exigirSesion, obtenerUsuario} from "../sesion.js";
+import {exigirSesion, obtenerUsuario, cerrarSesion} from "../sesion.js";
+import {renderizarHeader} from "../templates.js";
 
 const SELECTOR_CONTENEDOR = ".contenedor-feed-lugares";
 const RUTA_LUGAR = "lugar.html";
@@ -9,14 +10,31 @@ const ICONO_FUEGO_ENCENDIDO = "../recursos/icons/fueguito.png";
 const ICONO_FUEGO_APAGADO = "../recursos/icons/fuego-apagado.png";
 const TOTAL_FUEGOS = 5;
 
-
 async function iniciar() {
+    exigirSesion();
+
+    // 1. Pinta el header marcando "mi-feed" como activo
+    const header = document.getElementById("main-header");
+    if (header) {
+        header.innerHTML = renderizarHeader({
+            paginaActiva: "mi-feed",
+            mostrarFiltros: true
+        });
+
+        const btnLogout = document.getElementById("logout");
+        if (btnLogout) {
+            btnLogout.addEventListener("click", (e) => {
+                e.preventDefault();
+                cerrarSesion();
+            });
+        }
+    }
+
     const contenedor = document.querySelector(SELECTOR_CONTENEDOR);
     if (!contenedor) {
         return;
     }
 
-    exigirSesion();
     const usuario = obtenerUsuario();
     if (!usuario) {
         mostrarMensaje(contenedor, "Inicia sesión para ver las reseñas de quienes sigues.");
@@ -169,6 +187,5 @@ function crearImagen(ruta, clase, alt) {
 
     return imagen;
 }
-
 
 iniciar();

@@ -1,13 +1,12 @@
 /**
  * Controlador de la página del lugar. Obtiene el id del lugar desde la URL,
  * consulta la información del lugar y sus reseñas, y las pinta en la página.
- *
  */
 
 import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugar} from "../servicios/lugares.js";
 import {consultarResenasLugar} from "../servicios/resenas.js";
-import {fuegosLugar, NoResultado, tarjetaResena} from "../templates.js";
+import {fuegosLugar, NoResultado, tarjetaResena, renderizarHeader} from "../templates.js";
 
 // id del lugar que se está viendo (viene en la URL)
 let idLugar;
@@ -21,7 +20,7 @@ const imagenLugar = document.getElementById("imagen-lugar");
 const descripcionLugar = document.getElementById("descripcion-lugar");
 const direccionLugar = document.getElementById("direccion-lugar");
 const categoriaLugar = document.getElementById("categoria-lugar");
-const btnLogout = document.getElementById("logout");
+const btnResenar = document.getElementById("boton-reseñar");
 
 // elementos donde se pinta la calificación y las reseñas
 const calificacionLugar = document.getElementById("calificacion-lugar");
@@ -31,11 +30,18 @@ const contenedorResenas = document.getElementById("contenedor-resenas");
 // al cargar la página se inicia todo el flujo
 document.addEventListener("DOMContentLoaded", iniciarPagina);
 
-/** Punto de entrada de la página: exige sesión, obtiene el id del lugar y carga sus datos. */
+/** Punto de entrada de la página: exige sesión, pinta el header, obtiene el id del lugar y carga sus datos. */
 async function iniciarPagina() {
     exigirSesion();
 
-    // Conecta el botón de cerrar sesión
+    // Inyecta el header
+    const header = document.getElementById("main-header");
+    if (header) {
+        header.innerHTML = renderizarHeader({ mostrarFiltros: false });
+    }
+
+    // 2. Conecta el botón de cerrar sesión (se busca DESPUÉS de pintar el header)
+    const btnLogout = document.getElementById("logout");
     if (btnLogout) {
         btnLogout.addEventListener("click", (e) => {
             e.preventDefault();
@@ -48,6 +54,14 @@ async function iniciarPagina() {
         window.alert("No se indicó qué lugar se quiere consultar.");
         return;
     }
+
+    // 3. Conecta el botón "Reseñar" enviando el ID del lugar en la URL
+    if (btnResenar) {
+        btnResenar.addEventListener("click", () => {
+            window.location.href = `escribir-reseña.html?id=${encodeURIComponent(idLugar)}`;
+        });
+    }
+
     await cargarLugar();
 }
 

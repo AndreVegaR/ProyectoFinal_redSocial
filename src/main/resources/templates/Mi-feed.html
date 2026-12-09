@@ -9,64 +9,8 @@
     <script type="module" src="../js/paginas/mi-feed.js"></script>
 </head>
 <body>
-<header>
-    <div class="version-desktop">
-        <img src="../recursos/imgs/imgFeedDesktop.png" class="fondo-img-desktop" alt="Fondo">
-        <div class="contenido-header-desktop">
-            <div class="header-top-desktop">
-                <a class="logo-desktop">
-                    <img src="../recursos/icons/titulo.png" alt="logo obregon dice">
-                </a>
 
-                <div class="buscador-desktop">
-                    <input type="text" placeholder="Busca cosas de tu interés">
-                    <button class="btn-lupa-desktop">
-                        <img src="../recursos/icons/lupa.png" alt="buscar">
-                    </button>
-                </div>
-
-                <nav class="links-desktop">
-                    <a href="./Feed-principal-usuario.html" class="interactuable">Inicio</a>
-                    <a href="./Mi-feed.html" class="interactuable">Mi feed</a>
-                    <a class="interactuable" id="logout">Cerrar sesión</a>
-                    <a href="./perfil-vacio.html" class="btn-cuenta">Cuenta</a>
-                </nav>
-            </div>
-
-            <div class="pestanas-desktop">
-                <a href="#" class="activa">Lugares</a>
-                <a href="#" class="interactuable">Usuarios</a>
-            </div>
-
-            <div class="filtros-desktop">
-                <div class="categorias-desktop">
-                    <span class="dropdown">Gastronomia</span>
-                    <span class="dropdown">Cultura</span>
-                    <span class="dropdown">Entretenimiento</span>
-                    <span class="dropdown">Naturaleza</span>
-                </div>
-
-                <div class="calificacion-desktop">
-                    <span>Calificación</span>
-                    <div class="fuegos-desktop">
-                        <img src="../recursos/icons/fueguito.png" alt="fuego_1">
-                        <img src="../recursos/icons/fueguito.png" alt="fuego_2">
-                        <img src="../recursos/icons/fueguito.png" alt="fuego_3">
-                        <img src="../recursos/icons/fueguito.png" alt="fuego_4">
-                        <img src="../recursos/icons/fueguito.png" alt="fuego_5">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="version-movil">
-        <a class="logo-movil">
-            <img src="../recursos/icons/isotipo.png" alt="logo obregon dice">
-        </a>
-        <h1>Para ti</h1>
-    </div>
-</header>
+<header id="main-header"></header>
 
 <!-- Las tarjetas se generan desde js/paginas/mi-feed.js -->
 <section class="contenedor-feed-lugares"></section>

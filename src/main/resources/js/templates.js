@@ -2,6 +2,7 @@
  * Este javascript es para cuando se necesiten inyectar elementos el html
  */
 
+import {exigirSesion, cerrarSesion, obtenerUsuario} from "./sesion.js";
 
 /**
  * Estas tarjetas se van a cargar en el feed principal en el articulo llamado
@@ -252,3 +253,110 @@ export const PerfilVacio = () => `
         <p>Aún no hay nada por aquí.</p>
     </div>
 `;
+
+export function renderizarHeader({ paginaActiva = "", mostrarFiltros = true } = {}) {
+    const data = obtenerUsuario();
+    const usuario = data?.usuario ?? data;
+    const idUsuario = usuario?.id ?? usuario?._id ?? usuario?.idUsuario;
+
+    const urlPerfil = idUsuario
+        ? `perfil.html?id=${encodeURIComponent(idUsuario)}`
+        : "perfil.html";
+
+    return `
+        <div class="version-desktop">
+            <img src="../recursos/imgs/imgFeedDesktop.png" class="fondo-img-desktop" alt="Fondo">
+            <div class="contenido-header-desktop">
+                <div class="header-top-desktop">
+                    <a class="logo-desktop" href="./Feed-principal-usuario.html">
+                        <img src="../recursos/icons/titulo.png" alt="logo obregon dice">
+                    </a>
+
+                    <div class="buscador-desktop">
+                        <input type="text" id="input-buscador" placeholder="Busca cosas de tu interés">
+                        <button class="btn-lupa-desktop" id="btn-buscar">
+                            <img src="../recursos/icons/lupa.png" alt="buscar">
+                        </button>
+                    </div>
+
+                    <nav class="links-desktop">
+                        <a href="./Feed-principal-usuario.html" class="interactuable ${paginaActiva === 'inicio' ? 'activa' : ''}">Inicio</a>
+                        <a href="./Mi-feed.html" class="interactuable ${paginaActiva === 'mi-feed' ? 'activa' : ''}">Mi feed</a>
+                        <a class="interactuable" id="logout">Cerrar sesión</a>
+                        <a href="${urlPerfil}" class="btn-cuenta form-button" id="btn-cuenta">Cuenta</a>
+                    </nav>
+                </div>
+
+                ${mostrarFiltros ? `
+                <div class="pestanas-desktop">
+                    <a href="#" class="activa">Lugares</a>
+                    <a href="#" class="interactuable">Usuarios</a>
+                </div>
+
+                <div class="filtros-desktop">
+                    <div class="categorias-desktop">
+                        <span class="dropdown">Gastronomia</span>
+                        <span class="dropdown">Cultura</span>
+                        <span class="dropdown">Entretenimiento</span>
+                        <span class="dropdown">Naturaleza</span>
+                    </div>
+
+                    <div class="calificacion-desktop">
+                        <span>Calificación</span>
+                        <div class="fuegos-desktop">
+                            <img src="../recursos/icons/fueguito.png" alt="fuego_1">
+                            <img src="../recursos/icons/fueguito.png" alt="fuego_2">
+                            <img src="../recursos/icons/fueguito.png" alt="fuego_3">
+                            <img src="../recursos/icons/fueguito.png" alt="fuego_4">
+                            <img src="../recursos/icons/fueguito.png" alt="fuego_5">
+                        </div>
+                    </div>
+                </div>
+                ` : ""}
+            </div>
+        </div>
+
+        <div class="version-movil">
+            <a class="logo-movil" href="./Feed-principal-usuario.html">
+                <img src="../recursos/icons/isotipo.png" alt="logo obregon dice">
+            </a>
+
+            <nav class="nav-movil">
+                <div class="buscador">
+                    <a class="lupa">
+                        <img src="../recursos/icons/lupa.png" alt="lupa buscadora">
+                    </a>
+                    <input type="text" id="barra-busqueda" placeholder="Busca tu lugar de preferencia">
+                </div>
+
+                ${mostrarFiltros ? `
+                <div class="filtros">
+                    <div class="categorias">
+                        <input type="checkbox" id="menu-desplegable" class="desplegar">
+                        <label for="menu-desplegable" class="boton-desplegado">Categorias ▼</label>
+
+                        <div class="opciones">
+                            <label><input type="checkbox" name="opcion" value="1"> Gastronomia</label>
+                            <label><input type="checkbox" name="opcion" value="2"> Naturaleza</label>
+                            <label><input type="checkbox" name="opcion" value="3"> Cafe</label>
+                        </div>
+                    </div>
+
+                    <div class="calificacion">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_1">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_2">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_3">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_4">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_5">
+                    </div>
+                </div>
+
+                <div class="botones">
+                    <button id="boton-filtro-lugar">Lugares</button>
+                    <button id="boton-filtro-usuario">Usuarios</button>
+                </div>
+                ` : ""}
+            </nav>
+        </div>
+    `;
+}
