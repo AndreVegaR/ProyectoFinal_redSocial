@@ -33,7 +33,6 @@ async function iniciarPagina() {
     exigirSesion();
 
     idLugar = obtenerIdLugar();
-
     if (!idLugar) {
         window.alert("No se indicó el lugar que se quiere reseñar");
         window.location.href = "lugar.html";

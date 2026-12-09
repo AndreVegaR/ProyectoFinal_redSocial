@@ -107,3 +107,10 @@ export async function actualizarPerfil(id, datos){
         });
 }
 
+export async function obtenerUsuarios(username = ''){
+
+    const busqueda = username.trim();
+
+    return peticion(`/usuarios?busqueda=${encodeURIComponent(busqueda)}`);
+}
+
