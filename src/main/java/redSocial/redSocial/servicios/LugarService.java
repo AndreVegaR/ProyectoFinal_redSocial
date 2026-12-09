@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.CategoriaRepository;
 import redSocial.redSocial.Repositorios.LugarRepository;
 import redSocial.redSocial.dtos.CategoriaDTO;
@@ -32,16 +33,18 @@ public class LugarService {
     private CategoriaRepository categoriaRepository;
 
     @Transactional(readOnly = true)
-    public List<LugarResponseDTO> listarLugares(String busqueda, Long categoriaId,String calificacion) {
+    public List<LugarResponseDTO> listarLugares(String busqueda, Long categoriaId, String calificacion) {
         List<Lugar> lugares;
 
         if (categoriaId != null) {
-            lugares = lugarRepository.findByCategoriaId(categoriaId);
+            lugares = lugarRepository.findByCategoriaIdAndEstado(categoriaId, Estado.ACTIVO);
         } else if (busqueda != null && !busqueda.isBlank()) {
-            lugares = lugarRepository.findByNombreContainingIgnoreCase(busqueda);
-        } else{
-            lugares = lugarRepository.findAll();
+            lugares = lugarRepository.findByNombreContainingIgnoreCaseAndEstado(busqueda, Estado.ACTIVO);
+        } else {
+            lugares = lugarRepository.findByEstado(Estado.ACTIVO);
         }
+
+        // ... el resto de tus filtros de búsqueda y calificación quedan exactamente igual
         List<LugarResponseDTO> dtos = listaEntidadDTO(lugares);
 
         //Aqui si se eligio una categoria y hay algo en la barra de busqueda filtramos por ambas
@@ -74,7 +77,7 @@ public class LugarService {
     }
 
     private Lugar obtenerEntidadPorId(Long id) {
-        return lugarRepository.findById(id)
+        return lugarRepository.findByIdAndEstado(id, Estado.ACTIVO)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Lugar no encontrado"));
     }
 

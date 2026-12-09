@@ -28,8 +28,8 @@ public class Lugar {
     @Column(length = 500)
     private String descripcion;
 
-    @Column(name = "calificacion_promedio", nullable = false)
-    private double calificacionPromedio;
+    @Column(name = "calificacion_promedio", nullable = false, columnDefinition = "DOUBLE DEFAULT 0.0")
+    private double calificacionPromedio = 0.0;
 
     @Column(name = "imagen_url", length = 255)
     private String imagenUrl;

@@ -40,7 +40,6 @@ async function iniciarPagina() {
         header.innerHTML = renderizarHeader({ mostrarFiltros: false });
     }
 
-    // 2. Conecta el botón de cerrar sesión (se busca DESPUÉS de pintar el header)
     const btnLogout = document.getElementById("logout");
     if (btnLogout) {
         btnLogout.addEventListener("click", (e) => {
@@ -55,7 +54,6 @@ async function iniciarPagina() {
         return;
     }
 
-    // 3. Conecta el botón "Reseñar" enviando el ID del lugar en la URL
     if (btnResenar) {
         btnResenar.addEventListener("click", () => {
             window.location.href = `escribir-reseña.html?id=${encodeURIComponent(idLugar)}`;
@@ -103,11 +101,15 @@ async function cargarLugar() {
  */
 function pintarLugar(lugar) {
     nombreLugar.textContent = lugar.nombre;
-    imagenLugar.src = lugar.imagen;
+
+    // Le pone placeholder si no tiene
+    imagenLugar.src = lugar.imagenUrl
+        ? `../recursos/imgs/${lugar.imagenUrl}`
+        : "https://via.placeholder.com/427x160";
     imagenLugar.alt = `Foto de ${lugar.nombre}`;
 
-    descripcionLugar.textContent = lugar.descripcion;
-    direccionLugar.textContent = lugar.direccion;
+    descripcionLugar.textContent = lugar.descripcion ?? "";
+    direccionLugar.textContent = `${lugar.calle} No.${lugar.numero}, Col. ${lugar.colonia}`;
     categoriaLugar.textContent = lugar.categoria?.nombre ?? lugar.categoria;
 }
 

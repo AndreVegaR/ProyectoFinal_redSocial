@@ -13,7 +13,6 @@ const TOTAL_FUEGOS = 5;
 async function iniciar() {
     exigirSesion();
 
-    // 1. Pinta el header marcando "mi-feed" como activo
     const header = document.getElementById("main-header");
     if (header) {
         header.innerHTML = renderizarHeader({
@@ -53,35 +52,57 @@ async function iniciar() {
     }
 }
 
-
+/**
+ * Obtiene las reseñas de los seguidos (o sea, de una serie de IDs en particular), es
+ * el feed personalizado del usuario
+ *
+ * @param idActual
+ * @returns {Promise<{idUsuario: *, usuario: *, fotoPerfil: *, idLugar: *, nombreLugar: *, fotoLugar: *, fecha: *, calificacion: *, texto: *}[]|*[]>}
+ */
 async function consultarResenasSeguidos(idActual) {
     const seguidos = await obtenerSeguidos(idActual);
-    const idsSeguidos = new Set((seguidos ?? []).map(seguido => String(seguido.id)));
-    if (idsSeguidos.size === 0) {
+    const listaSeguidos = seguidos ?? [];
+
+    if (listaSeguidos.length === 0) {
         return [];
     }
 
+    // Esto es pa la foto de perfil
+    const mapaFotosSeguidos = new Map(
+        listaSeguidos.map(seguido => [
+            String(seguido.id),
+            seguido.fotoPerfil ?? seguido.foto ?? seguido.avatar ?? null
+        ])
+    );
+
     const feed = await consultarFeed();
     const resenas = (feed ?? []).map(normalizarResena);
-    const resenasSeguidos = resenas.filter(resena => idsSeguidos.has(String(resena.idUsuario)));
+
+    const resenasSeguidos = resenas
+        .filter(resena => mapaFotosSeguidos.has(String(resena.idUsuario)))
+        .map(resena => ({
+            ...resena,
+            // Si la reseña no traía fotoPerfil, usa la que sacamos de seguidos
+            fotoPerfil: resena.fotoPerfil || mapaFotosSeguidos.get(String(resena.idUsuario))
+        }));
 
     resenasSeguidos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 
     return resenasSeguidos;
 }
 
-
+// Pasa a otro JSON para que los campos coincidan
 function normalizarResena(resena) {
     return {
-        idUsuario: resena.idUsuario,
+        idUsuario: resena.usuarioId,
         usuario: resena.nombreUsuario,
-        fotoPerfil: resena.fotoPerfil,
-        idLugar: resena.idLugar,
+        fotoPerfil: resena.fotoPerfil ?? null,
+        idLugar: resena.lugarId,
         nombreLugar: resena.nombreLugar,
-        fotoLugar: resena.fotoLugar,
+        fotoLugar: resena.fotoLugar ?? null,
         fecha: resena.fecha,
         calificacion: resena.calificacion,
-        texto: resena.comentario
+        texto: resena.texto
     };
 }
 
