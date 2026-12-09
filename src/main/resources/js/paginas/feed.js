@@ -10,13 +10,20 @@ import {NoResultado, tarjetaLugar, renderizarHeader} from "../templates.js";
 import {logout} from "../config.js";
 // variable que funcionará para obtener los lugares
 let listaLugares;
+let busquedaActual = "";
+let categoriaIdActual = "";
+
+// variables que se usaran para buscar
+let contenedorLugares;
+let obtenerCalificacion;
+let buscadorDesktop;
+let btnBuscarDesktop;
+let buscadorMovil;
+let categoriasDesktop;
+let categoriasMovil;
 
 // variable para obtener la calificacion que seleccionaron
 let calificacionSeleccionada = 0;
-
-const contenedorLugares = document.getElementById("contenedor-tarjetas-lugares");
-
-const obtenerCalificacion = document.querySelectorAll(".calificacion , .fuegos-desktop");
 
 // en este caso como se va a cargar al meterme a esta pagina, al documento le agrego al even lsitener
 
@@ -35,6 +42,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     // se exige que esté logueado
     exigirSesion();
 
+    //Como cargamos los elementos html desde un js , obtenemos las variables despues que carguen esos elementos
+    // si no todos los elementos que traesmo estaran nulos.
+    contenedorLugares = document.getElementById("contenedor-tarjetas-lugares");
+    obtenerCalificacion = document.querySelectorAll(".calificacion, .fuegos-desktop");
+    buscadorDesktop = document.getElementById("input-buscador");
+    btnBuscarDesktop = document.getElementById("btn-buscar");
+    buscadorMovil = document.getElementById("barra-busqueda");
+    categoriasDesktop = document.querySelectorAll(".categorias-desktop .dropdown");
+    categoriasMovil = document.querySelectorAll('.opciones input[name="opcion"]');
+
     // poner en espera hasta que obtenga los datos
     await cargarLugares();
 
@@ -46,6 +63,50 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
+    //Aqui van los listeners de los buscadores de movil y desktop y guardamos el texto para filtrar
+    if (btnBuscarDesktop && buscadorDesktop) {
+        //Aqui es cuando se le da click a buscar
+        btnBuscarDesktop.addEventListener("click", () => {
+            busquedaActual = buscadorDesktop.value.trim();
+            cargarLugares();
+        });
+        //Aqui es cuando das enter o borras lo que estabas escribiendo en desktop
+        // El keyup nos ayuda a actualizar el texto y la busqueda en tiempo real
+        buscadorDesktop.addEventListener("keyup", (evento) => {
+            if (evento.key === "Enter" || buscadorDesktop.value.trim() === "") {
+                busquedaActual = buscadorDesktop.value.trim();
+                cargarLugares();
+            }
+        });
+    }
+    //Aqui es cuando das enter o borras lo que estabas escribiendo en movil
+    // El keyup nos ayuda a actualizar el texto y la busqueda en tiempo real
+    if (buscadorMovil) {
+        buscadorMovil.addEventListener("keyup", (evento) => {
+            if (evento.key === "Enter" || buscadorMovil.value.trim() === "") {
+                busquedaActual = buscadorMovil.value.trim();
+                cargarLugares();
+            }
+        });
+    }
+
+    // Aqui van los listener de las categorias
+    categoriasDesktop.forEach((categoria) => {
+        categoria.addEventListener("click", () => {
+            //Aqui tomamos el id de la que estaba seleccionada para desmarcarla
+            const id = categoria.dataset.id || "";
+            categoriaIdActual = categoriaIdActual === id ? "" : id;
+            cargarLugares();
+        });
+    });
+    // Aqui van los listener de las categorias
+    categoriasMovil.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+            //Aqui toma el valor de la categoria selecciona en el checkbox
+            categoriaIdActual = checkbox.checked ? checkbox.value : "";
+            cargarLugares();
+        });
+    });
     // para el cierre de sesión
     if (logout) {
         logout.addEventListener("click", () => {
@@ -72,11 +133,8 @@ document.addEventListener("DOMContentLoaded", async () => {
  */
 async function cargarLugares() {
     try {
-
-        // pausa en lo que consigue los lugares
-        listaLugares = await obtenerLugares();
+        listaLugares = await obtenerLugares(busquedaActual,categoriaIdActual,calificacionSeleccionada);
         pintarLugares(listaLugares);
-
     } catch (error) {
         window.alert(error.message);
     }
@@ -103,21 +161,13 @@ function verDetallesLugar(id) {
 
 // guarda la calificacion seleccionada
 function seleccionarCalificacion(evento) {
-    // Aqui tomamos solo los eventos en los que se selecciono una imagen
-    if(evento.target.tagName !== "IMG") return;
+    if (evento.target.tagName !== "IMG") return;
 
-    // toma el numero que tiene la imagen por ejemplo fuego_1 toma el 1
     const valorSeleccionado = Number(evento.target.alt.split("_")[1]);
-
-    //Aqui compara si selecciono el mismo para quitar la calificacion
-    if(calificacionSeleccionada === valorSeleccionado){
-        calificacionSeleccionada = 0;
-    } else{
-        calificacionSeleccionada = valorSeleccionado;
-    }
+    calificacionSeleccionada = calificacionSeleccionada === valorSeleccionado ? 0 : valorSeleccionado;
 
     actualizarCalificacionVista();
-    filtarLugares();
+    cargarLugares();
 }
 
 //Lo que hace es actualizar los fueguitos cuando selecciona
@@ -137,18 +187,3 @@ function actualizarCalificacionVista() {
     });
 }
 
-// filtra los lugares según los fueguitos seleccionados (actualizar)
-function filtarLugares(){
-
-    // si no hay ninguno seleccionado muestra todos
-    if(calificacionSeleccionada === 0){
-        pintarLugares(listaLugares);
-        return;
-    }
-
-    const filtrados = listaLugares.filter((lugar) => {
-        return Math.round(lugar.calificacionPromedio) === calificacionSeleccionada;
-    });
-
-    pintarLugares(filtrados);
-}

@@ -23,8 +23,9 @@ public class LugarController {
     @GetMapping
     public ResponseEntity<List<LugarResponseDTO>> consultarLugares(
             @RequestParam(required = false) String busqueda,
-            @RequestParam(required = false) Long categoriaId) {
-        return ResponseEntity.ok(lugarService.listarLugares(busqueda, categoriaId));
+            @RequestParam(required = false) Long categoriaId,
+            @RequestParam(required = false) String calificacion) {
+        return ResponseEntity.ok(lugarService.listarLugares(busqueda, categoriaId, calificacion));
     }
 
     @GetMapping("/{id}")

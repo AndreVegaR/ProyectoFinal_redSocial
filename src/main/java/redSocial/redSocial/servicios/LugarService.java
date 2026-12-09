@@ -32,18 +32,40 @@ public class LugarService {
     private CategoriaRepository categoriaRepository;
 
     @Transactional(readOnly = true)
-    public List<LugarResponseDTO> listarLugares(String busqueda, Long categoriaId) {
+    public List<LugarResponseDTO> listarLugares(String busqueda, Long categoriaId,String calificacion) {
         List<Lugar> lugares;
 
         if (categoriaId != null) {
             lugares = lugarRepository.findByCategoriaId(categoriaId);
         } else if (busqueda != null && !busqueda.isBlank()) {
             lugares = lugarRepository.findByNombreContainingIgnoreCase(busqueda);
-        } else {
+        } else{
             lugares = lugarRepository.findAll();
         }
+        List<LugarResponseDTO> dtos = listaEntidadDTO(lugares);
 
-        return listaEntidadDTO(lugares);
+        //Aqui si se eligio una categoria y hay algo en la barra de busqueda filtramos por ambas
+        if (categoriaId != null && busqueda != null && !busqueda.isBlank()) {
+            String texto = busqueda.trim().toLowerCase();
+            dtos = dtos.stream()
+                    .filter(dto -> dto.getNombre() != null && dto.getNombre().toLowerCase().contains(texto))
+                    .toList();
+        }
+
+        //Si se puso una calificacion entonces tambien filtramos los lugares que tengan un promedio de
+        // calificaciones al que se selecciono
+        if (calificacion != null && !calificacion.isBlank()) {
+            int calificacionBuscada = Integer.parseInt(calificacion.trim());
+            dtos = dtos.stream()
+                    .filter(dto -> {
+                        Double promedioObj = dto.getCalificacionPromedio();
+                        double promedio = promedioObj != null ? promedioObj : 0.0;
+                        return Math.round(promedio) == calificacionBuscada;
+                    })
+                    .toList();
+        }
+
+        return dtos;
     }
 
     @Transactional(readOnly = true)

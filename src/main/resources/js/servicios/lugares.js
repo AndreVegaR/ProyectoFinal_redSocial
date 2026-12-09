@@ -1,11 +1,11 @@
 /**
  * lo mismo, los servicios tienen la función de ser los que armen
- * la petición para luagares
+ * la petición para lugares
  */
 
 import {peticion} from "./cliente-http.js";
 
-export async function obtenerLugares(busqueda = '', categoriaId = ''){
+export async function obtenerLugares(busqueda = '', categoriaId = '', calificacion = '') {
 
     const parametros = new URLSearchParams();
 
@@ -16,6 +16,10 @@ export async function obtenerLugares(busqueda = '', categoriaId = ''){
 
     if(categoriaId){
         parametros.append("categoriaId", categoriaId);
+    }
+
+    if(calificacion){
+        parametros.append("calificacion", calificacion);
     }
 
     const consulta = parametros.toString();
