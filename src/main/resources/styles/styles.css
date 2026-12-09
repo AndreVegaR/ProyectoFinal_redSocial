@@ -125,7 +125,7 @@
     font-size: 0.9rem;
 }
 
-.btn-cuenta {
+.btn-cuenta{
     background-color: var(--color-boton-normal-desktop);
     color: white;
     border: none;

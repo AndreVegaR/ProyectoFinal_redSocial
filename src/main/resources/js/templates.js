@@ -279,7 +279,7 @@ export function renderizarHeader({paginaActiva = "", mostrarFiltros = true} = {}
                         <a href="./Feed-principal-usuario.html" class="interactuable ${paginaActiva === 'inicio' ? 'activa' : ''}">Inicio</a>
                         <a href="./Mi-feed.html" class="interactuable ${paginaActiva === 'mi-feed' ? 'activa' : ''}">Mi feed</a>
                         <a class="interactuable" id="logout">Cerrar sesión</a>
-                        <a href="${urlPerfil}" class="btn-cuenta form-button" id="btn-cuenta">Cuenta</a>
+                        <a href="${urlPerfil}" class="btn-cuenta" id="btn-cuenta">Cuenta</a>
                     </nav>
                 </div>
 
