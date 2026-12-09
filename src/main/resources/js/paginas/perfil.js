@@ -1,11 +1,13 @@
-import {exigirSesion} from "../sesion.js";
-import {NoResultado, tarjetaUsuario,tarjetaResenaPerfil} from "../templates.js";
-import {obtenerPerfil, obtenerSeguidores,obtenerSeguidos,seguir,dejarDeSeguir,obtenerResenasUsuario} from "../servicios/usuarios.js";
+import {exigirSesion, obtenerUsuario} from "../sesion.js";
+import {PerfilVacio, tarjetaUsuario, tarjetaResenaPerfil} from "../templates.js";
+import {obtenerPerfil, obtenerSeguidores, obtenerSeguidos, seguir, dejarDeSeguir, obtenerResenasUsuario} from "../servicios/usuarios.js";
 
+//Variables para guardar el perfil que se esta viendo
 let idPerfil;
 let esPerfilPropios;
 let loSigoActual;
 
+//Estos son los elementos que estan en el perfil
 const perfilFoto = document.getElementById("perfil-foto");
 const perfilNombre = document.getElementById("perfil-nombre");
 const perfilBio = document.getElementById("perfil-bio");
@@ -13,16 +15,22 @@ const perfilNumResenas = document.getElementById("perfil-num-resenas");
 const perfilNumSeguidores = document.getElementById("perfil-num-seguidores");
 const perfilNumSeguidos = document.getElementById("perfil-num-seguidos");
 const botonesSeguir = document.querySelectorAll(".apareceEscritorio, .apareceMovil");
+
+// Pestañas y el contenedor de abajo
 const tabResenas = document.getElementById("tab-resenas");
 const tabSeguidores = document.getElementById("tab-seguidores");
 const tabSeguidos = document.getElementById("tab-seguidos");
 const tituloInferior = document.getElementById("titulo-inferior");
 const contenedorInferior = document.getElementById("contenedor-inferior");
 
+//Aqui cuando carga la pagina se revisa la sesion, y se toma el id del perfil y conecta los eventos
 document.addEventListener("DOMContentLoaded", async () => {
     exigirSesion();
-
+    const usuarioEnSesion = obtenerUsuario();
     idPerfil = new URLSearchParams(window.location.search).get("id");
+    if (!idPerfil) {
+        idPerfil = usuarioEnSesion?.id;
+    }
     if (!idPerfil) {
         return;
     }
@@ -52,11 +60,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     contenedorInferior.addEventListener("click", manejarSeguirLista);
 });
 
-async function cargarPerfil(){
-    try{
+/**
+ * Esta funcion nos ayuda a traer los datos del perfil desde el servidor
+ * y mostrarlos
+ * @returns {Promise<void>}
+ */
+async function cargarPerfil() {
+    try {
         const perfil = await obtenerPerfil(idPerfil);
 
-        perfilFoto.src = perfil.fotoPerfil || "../recursos/imgs/pfp_brian.png";
+        perfilFoto.src = perfil.fotoPerfil || "../recursos/imgs/pfp_default.jpg";
         perfilNombre.textContent = `@${perfil.nickname}`;
         perfilBio.textContent = perfil.descripcion || "Sin descripción";
         perfilNumResenas.textContent = perfil.totalResenas;
@@ -83,42 +96,64 @@ async function cargarPerfil(){
     }
 }
 
+/**
+ * Esta funcion nos ayuda a consultar las reseñas que tiene el usuario
+ * y mostrarlas abajo del perfil
+ * @returns {Promise<void>}
+ */
 async function cargarResenas() {
     tituloInferior.textContent = "Reseñas";
     try {
         const resenas = await obtenerResenasUsuario(idPerfil);
         contenedorInferior.innerHTML = resenas.length
             ? resenas.map(tarjetaResenaPerfil).join("")
-            : NoResultado();
+            : PerfilVacio();
     } catch (error) {
         console.error("Error al cargar reseñas:", error);
     }
 }
 
+
+/**
+ * Esta funcion nos ayuda a traer la lista de seguidores del usuario y
+ * mostrarlas en tarjetas cada uno
+ * @returns {Promise<void>}
+ */
 async function cargarSeguidores() {
     tituloInferior.textContent = "Seguidores";
     try {
         const seguidores = await obtenerSeguidores(idPerfil);
         contenedorInferior.innerHTML = seguidores.length
             ? seguidores.map(tarjetaUsuario).join("")
-            : NoResultado();
+            : PerfilVacio();
     } catch (error) {
         console.error("Error al cargar seguidores:", error);
     }
 }
 
+/**
+ * Esta funcion nos ayuda a obtener las personas que sigue el usuario
+ * y las muestra
+ * @returns {Promise<void>}
+ */
 async function cargarSeguidos() {
     tituloInferior.textContent = "Seguidos";
     try {
         const seguidos = await obtenerSeguidos(idPerfil);
         contenedorInferior.innerHTML = seguidos.length
             ? seguidos.map(tarjetaUsuario).join("")
-            : NoResultado();
+            : PerfilVacio();
     } catch (error) {
         console.error("Error al cargar seguidos:", error);
     }
 }
 
+/**
+ * Esta funcion es la que maneja el boton que tiene el perfil
+ * y aqui se maneja, si es su propio perfil es para editar si es de otra persona
+ * la puede seguir o quitar de seguir
+ * @returns {Promise<void>}
+ */
 async function manejarSeguirPerfil() {
     if (esPerfilPropios) {
         window.location.href = "./editar-perfil.html";
@@ -149,8 +184,14 @@ async function manejarSeguirPerfil() {
     }
 }
 
-async function manejarSeguirLista(e) {
-    const boton = e.target.closest(".btn-seguir-usuario");
+/**
+ * Esta funcion sirve para seguir o dejar de seguir a los usuarios que aparecen
+ * en la lista de seguidores o seguidos
+ * @param evento
+ * @returns {Promise<void>}
+ */
+async function manejarSeguirLista(evento) {
+    const boton = evento.target.closest(".btn-seguir-usuario");
     if (!boton) return;
 
     const idUsuario = boton.dataset.id;

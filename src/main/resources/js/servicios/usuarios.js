@@ -1,5 +1,11 @@
 import {peticion} from "./cliente-http.js";
 
+/**
+ * Esta funcion sirve para pedirle al servidor los datos
+ * del perfil de un usuario
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function obtenerPerfil(id){
 
     if(!id){
@@ -9,6 +15,11 @@ export async function obtenerPerfil(id){
     return peticion(`/usuarios/${id}`);
 }
 
+/**
+ * Esta funcion nos ayuda a traer la lista de los que siguen a un usuario
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function obtenerSeguidores(id){
     if(!id){
         throw new Error("Seguidores no disponible")
@@ -18,6 +29,11 @@ export async function obtenerSeguidores(id){
 
 }
 
+/**
+ * Esta funcion sirve para ver a quienes sigue un usuario
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function obtenerSeguidos(id){
 
     if(!id){
@@ -27,7 +43,11 @@ export async function obtenerSeguidos(id){
     return peticion(`/usuarios/${id}/seguidos`);
 }
 
-
+/**
+ * Esta funcion sirve para empezar a seguir a otro usuario
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function seguir(id){
 
     if(!id){
@@ -39,6 +59,11 @@ export async function seguir(id){
         });
 }
 
+/**
+ * Esta funcion nos ayuda a quitarle el seguimiento a un usuario
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function dejarDeSeguir(id){
 
     if(!id){
@@ -50,6 +75,12 @@ export async function dejarDeSeguir(id){
         });
 }
 
+/**
+ * Esta funcion nos ayuda a pedir todas las reseñas que ha hecho un usuario
+ * y mostrarlas
+ * @param id identificador del usuario
+ * @returns {Promise<void>}
+ */
 export async function obtenerResenasUsuario(id){
     if(!id){
         throw new Error("Perfil no disponible")

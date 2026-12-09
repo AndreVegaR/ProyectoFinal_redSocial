@@ -103,19 +103,22 @@ export function tarjetaResenaFeed(resena) {
     const fuegos = fuegosCalificacion(resena.calificacion);
     const fecha = formatearFechaFeed(resena.fecha);
     const enlaceLugar = `lugar.html?id=${encodeURIComponent(resena.idLugar)}`;
+    const enlacePerfil = `perfil.html?id=${encodeURIComponent(resena.idUsuario ?? resena.usuarioId)}`;
 
     // Regresa el valor
     return `
-        <a href="${enlaceLugar}">
-            <article class="tarjeta-feed">
-                <div class="header-tarjeta-feed">
+        <article class="tarjeta-feed">
+            <div class="header-tarjeta-feed">
+                <a href="${enlacePerfil}" style="display: contents;">
                     <img src="${foto}" class="foto-perfil-tarjeta" alt="foto de perfil de ${usuario}">
                     <h2>@${usuario}</h2>
-                    <div class="calificacion-tarjeta">
-                        ${fuegos}
-                    </div>
+                </a>
+                <div class="calificacion-tarjeta">
+                    ${fuegos}
                 </div>
+            </div>
 
+            <a href="${enlaceLugar}" style="display: contents;">
                 <div class="nombre-fecha-tarjeta">
                     <h3>${nombreLugar}</h3>
                     <h3>${fecha}</h3>
@@ -123,8 +126,8 @@ export function tarjetaResenaFeed(resena) {
 
                 <img src="${fotoLugar}" class="foto-lugar-tarjeta" alt="foto de ${nombreLugar}">
                 <p>${comentario}</p>
-            </article>
-        </a>
+            </a>
+        </article>
     `;
 }
 
@@ -164,18 +167,23 @@ export function fuegosLugar(promedio) {
  * @return cadena HTML de la reseña
  */
 export function tarjetaResena(resena) {
-    const usuario = escaparHtml(resena.usuario);
-    const foto = escaparHtml(resena.fotoPerfil);
-    const comentario = escaparHtml(resena.comentario);
+    const autor = typeof resena.usuario === "object" && resena.usuario !== null ? resena.usuario : null;
+    const idAutor = autor?.id ?? resena.usuarioId ?? resena.idUsuario;
+    const usuario = escaparHtml(autor?.nickname ?? resena.nickname ?? resena.usuarioNickname ?? resena.usuario);
+    const foto = escaparHtml(resena.fotoPerfil) || "../recursos/imgs/pfp_default.jpg";
+    const comentario = escaparHtml(resena.texto ?? resena.comentario);
 
     const fuegos = fuegosCalificacion(resena.calificacion);
     const fecha = formatearFecha(resena.fecha);
+    const enlacePerfil = `perfil.html?id=${encodeURIComponent(idAutor)}`;
 
     return `
         <article class="reseña">
             <div class="encabezado-usuario">
-                <a href="perfil.html"><img src="${foto}" alt="foto de perfil de ${usuario}" class="foto-perfil"></a>
-                <h3>@${usuario}</h3>
+                <a href="${enlacePerfil}" style="display: contents;">
+                    <img src="${foto}" alt="foto de perfil de ${usuario}" class="foto-perfil">
+                    <h3>@${usuario}</h3>
+                </a>
                 <div class="calificacion-usuario-lugar">
                     ${fuegos}
                     <h3>${fecha}</h3>
@@ -187,22 +195,36 @@ export function tarjetaResena(resena) {
     `;
 }
 
+/**
+ * Esta funcion nos genera la tarjeta de los usuarios
+ * Nos sirve para listar los seguidores y seguidos
+ * @param usuario objeto del usuario con sus datos
+ * @returns {string} cadena html de la tarjeta
+ */
 export function tarjetaUsuario(usuario) {
     const textoBoton = usuario.siguiendo ? "Dejar de seguir" : "Seguir";
     const claseExtra = usuario.siguiendo ? "btn-siguiendo" : "";
 
     return `
         <article class="tarjeta tarjetaUsuario">
-            <img class="pfp" src="${usuario.fotoPerfil || "../recursos/imgs/pfp_brian.png"}" alt="Foto de ${usuario.nickname}">
-            <p>@${usuario.nickname}</p>
+            <a href="./perfil.html?id=${usuario.id}" style="display: contents;">
+                <img class="pfp" src="${usuario.fotoPerfil || "../recursos/imgs/pfp_default.jpg"}" alt="Foto de ${usuario.nickname}">
+                <p>@${usuario.nickname}</p>
+            </a>
             <button type="button" class="btn-seguir-usuario ${claseExtra}" data-id="${usuario.id}">
                 ${textoBoton}
             </button>
         </article>
     `;
-
 }
 
+
+/**
+ * Esta funcion nos ayuda a generar las tarjetas de las reseñas que hizo un usuario
+ * y esas reseñas se muestran en su perfil
+ * @param resena recibe la reseña
+ * @returns {string} cadena html de la tarjeta
+ */
 export function tarjetaResenaPerfil(resena) {
     return `
         <a href="lugar.html?id=${resena.lugarId}">
@@ -216,3 +238,17 @@ export function tarjetaResenaPerfil(resena) {
         </a>
     `;
 }
+
+
+/**
+ * Esta funcion nos ayuda a generar un espacio en el cual se muestra que
+ * el perfil esta vacio
+ * @returns {string}
+ * @constructor
+ */
+export const PerfilVacio = () => `
+    <div class="contenidoVacio">
+        <img src="../recursos/icons/vacio.png" alt="Sin contenido">
+        <p>Aún no hay nada por aquí.</p>
+    </div>
+`;

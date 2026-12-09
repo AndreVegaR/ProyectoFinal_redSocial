@@ -1,188 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../styles/styles.css">
-        <link rel="icon" type="image/png" href="../recursos/imgs/isotipo.png">
-        <title>Perfil</title>
-    </head>
-    <body>
-        
-        <!-- Cabecera-->
-        <header>
-            <div class="version-desktop">
-                <img src="../recursos/imgs/imgFeedDesktop.png" class="fondo-img-desktop" alt="Fondo">
-                <div class="contenido-header-desktop">
-                    <div class="header-top-desktop">
-                        <a class="logo-desktop">
-                            <img src="../recursos/icons/titulo.png" alt="logo obregon dice">
-                        </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="icon" type="image/png" href="../recursos/imgs/isotipo.png">
+    <title>Perfil</title>
+</head>
+<body>
 
-                        <div class="buscador-desktop">
-                            <input type="text" placeholder="Busca cosas de tu interés">
-                            <button class="btn-lupa-desktop">
-                                <img src="../recursos/icons/lupa.png" alt="buscar">
-                            </button>
-                        </div>
-
-                        <nav class="links-desktop">
-                            <a href="./Feed-principal-usuario.html">Inicio</a>
-                            <a href="./Mi-feed.html">Mi feed</a>
-                            <a class="interactuable" id="logout">Cerrar sesión</a>
-                            <button class="btn-cuenta">Cuenta</button>
-                        </nav>
-                    </div>
-
-                    <div class="pestanas-desktop">
-                        <a href="#" class="activa">Lugares</a>
-                        <a href="#">Usuarios</a>
-                    </div>
-
-                    <div class="filtros-desktop">
-                        <div class="categorias-desktop">
-                            <span class="dropdown">Gastronomia</span>
-                            <span class="dropdown">Cultura</span>
-                            <span class="dropdown">Entretenimiento</span>
-                            <span class="dropdown">Naturaleza</span>
-                        </div>
-
-                        <div class="calificacion-desktop">
-                            <span>Calificación</span>
-                            <div class="fuegos-desktop">
-                                <img src="../recursos/icons/fueguito.png" alt="fuego_1">
-                                <img src="../recursos/icons/fueguito.png" alt="fuego_2">
-                                <img src="../recursos/icons/fueguito.png" alt="fuego_3">
-                                <img src="../recursos/icons/fueguito.png" alt="fuego_4">
-                                <img src="../recursos/icons/fueguito.png" alt="fuego_5">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="version-movil">
-                <a class="logo-movil">
-                    <img src="../recursos/icons/isotipo.png" alt="logo obregon dice">
+<!-- Cabecera-->
+<header>
+    <div class="version-desktop">
+        <img src="../recursos/imgs/imgFeedDesktop.png" class="fondo-img-desktop" alt="Fondo">
+        <div class="contenido-header-desktop">
+            <div class="header-top-desktop">
+                <a class="logo-desktop">
+                    <img src="../recursos/icons/titulo.png" alt="logo obregon dice">
                 </a>
 
-                <nav class="nav-movil">
-                    <div class="buscador">
-                        <a class="lupa">
-                            <img src="../recursos/icons/lupa.png" alt="lupa buscadora">
-                        </a>
-                        <input type="text" id="barra-busqueda" placeholder="Busca tu lugar de preferencia">
-                    </div>
+                <div class="buscador-desktop">
+                    <input type="text" placeholder="Busca cosas de tu interés">
+                    <button class="btn-lupa-desktop">
+                        <img src="../recursos/icons/lupa.png" alt="buscar">
+                    </button>
+                </div>
 
-                    <div class="filtros">
-                        <div class="categorias">
-                            <input type="checkbox" id="menu-desplegable" class="desplegar">
-                            <label for="menu-desplegable" class="boton-desplegado">Categorias ▼</label>
-
-                            <div class="opciones">
-                                <label><input type="checkbox" name="opcion" value="1"> Gastronomia</label>
-                                <label><input type="checkbox" name="opcion" value="2"> Naturaleza</label>
-                                <label><input type="checkbox" name="opcion" value="3"> Cafe</label>
-                            </div>
-                        </div>
-
-                        <div class="calificacion">
-                            <img src="../recursos/icons/fueguito.png" alt="fuego_1">
-                            <img src="../recursos/icons/fueguito.png" alt="fuego_2">
-                            <img src="../recursos/icons/fueguito.png" alt="fuego_3">
-                            <img src="../recursos/icons/fueguito.png" alt="fuego_4">
-                            <img src="../recursos/icons/fueguito.png" alt="fuego_5">
-                        </div>
-                    </div>
-
-                    <div class="botones">
-                        <button id="boton-filtro-lugar">Lugares</button>
-                        <button id="boton-filtro-usuario">Usuarios</button>
-                    </div>
+                <nav class="links-desktop">
+                    <a href="./Feed-principal-usuario.html">Inicio</a>
+                    <a href="./Mi-feed.html">Mi feed</a>
+                    <a class="interactuable" id="logout">Cerrar sesión</a>
+                    <button class="btn-cuenta">Cuenta</button>
                 </nav>
             </div>
-        </header>
 
-        <!-- Principal -->
-        <main class="sombrear main-perfil">
+            <div class="pestanas-desktop">
+                <a href="#" class="activa">Lugares</a>
+                <a href="#">Usuarios</a>
+            </div>
 
-            <!-- Parte superior con los datos del usuario -->
-            <section class="usuarioContenedor">
-                <div class="todoUsuarioMenosDescripcion">
-
-                    <!-- Imagen de perfil del usuario -->
-                    <div class="usuarioImagen">
-                        <img class="pfp" src="../recursos/imgs/pfp_brian.png" id="perfil-foto" alt="pfp">
-                    </div>
-
-                    <!-- Sección de nombre, cantidad de reseñas, seguidores y seguidos -->
-                    <div class="usuarioInfo">
-                        <h2 id="perfil-nombre" >@briaaan67</h2>
-                        <div class="usuarioDatosNumeros">
-
-                            <!-- Cantidad de reseñas publicadas -->
-                            <div class="usuarioDatosCantidad">
-                                <a href="#" id="tab-resenas"><p>Reseñas</p></a>
-                                <p id="perfil-num-resenas"></p>
-                            </div>
-
-                            <!-- Cantidad de seguidores -->
-                            <div class="usuarioDatosCantidad">
-                                <a href="#" id="tab-seguidores"><p>Seguidores</p></a>
-                                <p id="perfil-num-seguidores"></p>
-                            </div>
-
-                            <!-- Cantidad de seguidos -->
-                            <div class="usuarioDatosCantidad">
-                                <a href="#" id="tab-seguidos"><p>Seguidos</p></a>
-                                <p id="perfil-num-seguidos"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Boton que aparece en escritorio -->
-                    <button class="apareceEscritorio">Seguir</button>
+            <div class="filtros-desktop">
+                <div class="categorias-desktop">
+                    <span class="dropdown">Gastronomia</span>
+                    <span class="dropdown">Cultura</span>
+                    <span class="dropdown">Entretenimiento</span>
+                    <span class="dropdown">Naturaleza</span>
                 </div>
 
-                <!-- Descripción del usuario -->
-                <div class="usuarioDescripcion">
-                    <p id="perfil-bio" >Hola soy Brian jeje</p>
+                <div class="calificacion-desktop">
+                    <span>Calificación</span>
+                    <div class="fuegos-desktop">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_1">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_2">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_3">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_4">
+                        <img src="../recursos/icons/fueguito.png" alt="fuego_5">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="version-movil">
+        <a class="logo-movil">
+            <img src="../recursos/icons/isotipo.png" alt="logo obregon dice">
+        </a>
+
+        <nav class="nav-movil">
+            <div class="buscador">
+                <a class="lupa">
+                    <img src="../recursos/icons/lupa.png" alt="lupa buscadora">
+                </a>
+                <input type="text" id="barra-busqueda" placeholder="Busca tu lugar de preferencia">
+            </div>
+
+            <div class="filtros">
+                <div class="categorias">
+                    <input type="checkbox" id="menu-desplegable" class="desplegar">
+                    <label for="menu-desplegable" class="boton-desplegado">Categorias ▼</label>
+
+                    <div class="opciones">
+                        <label><input type="checkbox" name="opcion" value="1"> Gastronomia</label>
+                        <label><input type="checkbox" name="opcion" value="2"> Naturaleza</label>
+                        <label><input type="checkbox" name="opcion" value="3"> Cafe</label>
+                    </div>
                 </div>
 
-                <!-- Botón -->
-                <button class="apareceMovil">Seguir</button>
-            </section>
-
-            
-            <!-- Reseñas publicadas por el usuario -->
-            <section class="usuarioContenedorInferior">
-                <h2 id="titulo-inferior">Reseñas</h2>
-                <div id="contenedor-inferior"></div>
-            </section>
-        </main>
-
-        <!-- Pie de página -->
-        <footer>
-            <div class="footer-movil">
-                <a href="./Feed-principal-usuario.html" class="Elemento-footer">
-                    <img src="../recursos/icons/casita.png" alt="Inicio">
-                    <p>Inicio</p>
-                </a>
-
-                <a href="./Mi-feed.html" class="Elemento-footer activo">
-                    <img src="../recursos/icons/usuarios.png" alt="Feed">
-                    <p>Feed</p>
-                </a>
-
-                <a href="./perfil-vacio.html" class="Elemento-footer">
-                    <img src="../recursos/icons/perfil.png" alt="Perfil">
-                    <p>Perfil</p>
-                </a>
+                <div class="calificacion">
+                    <img src="../recursos/icons/fueguito.png" alt="fuego_1">
+                    <img src="../recursos/icons/fueguito.png" alt="fuego_2">
+                    <img src="../recursos/icons/fueguito.png" alt="fuego_3">
+                    <img src="../recursos/icons/fueguito.png" alt="fuego_4">
+                    <img src="../recursos/icons/fueguito.png" alt="fuego_5">
+                </div>
             </div>
-            <div class="footer-desktop">
-                <span>Copyright© 2026 ObregonDice</span>
+
+            <div class="botones">
+                <button id="boton-filtro-lugar">Lugares</button>
+                <button id="boton-filtro-usuario">Usuarios</button>
             </div>
-        </footer>
-        <script type="module" src="../js/paginas/perfil.js"></script>
-    </body>
+        </nav>
+    </div>
+</header>
+
+<!-- Principal -->
+<main class="sombrear main-perfil">
+
+    <!-- Parte superior con los datos del usuario -->
+    <section class="usuarioContenedor">
+        <div class="todoUsuarioMenosDescripcion">
+
+            <!-- Imagen de perfil del usuario -->
+            <div class="usuarioImagen">
+                <img class="pfp" src="../recursos/imgs/pfp_default.jpg" id="perfil-foto" alt="pfp">
+            </div>
+
+            <!-- Sección de nombre, cantidad de reseñas, seguidores y seguidos -->
+            <div class="usuarioInfo">
+                <h2 id="perfil-nombre"></h2>
+                <div class="usuarioDatosNumeros">
+
+                    <!-- Cantidad de reseñas publicadas -->
+                    <div class="usuarioDatosCantidad">
+                        <a href="#" id="tab-resenas"><p>Reseñas</p></a>
+                        <p id="perfil-num-resenas"></p>
+                    </div>
+
+                    <!-- Cantidad de seguidores -->
+                    <div class="usuarioDatosCantidad">
+                        <a href="#" id="tab-seguidores"><p>Seguidores</p></a>
+                        <p id="perfil-num-seguidores"></p>
+                    </div>
+
+                    <!-- Cantidad de seguidos -->
+                    <div class="usuarioDatosCantidad">
+                        <a href="#" id="tab-seguidos"><p>Seguidos</p></a>
+                        <p id="perfil-num-seguidos"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boton que aparece en escritorio -->
+            <button class="apareceEscritorio">Seguir</button>
+        </div>
+
+        <!-- Descripción del usuario -->
+        <div class="usuarioDescripcion">
+            <p id="perfil-bio"></p>
+        </div>
+
+        <!-- Botón -->
+        <button class="apareceMovil">Seguir</button>
+    </section>
+
+
+    <!-- Reseñas publicadas por el usuario -->
+    <section class="usuarioContenedorInferior">
+        <h2 id="titulo-inferior">Reseñas</h2>
+        <div id="contenedor-inferior"></div>
+    </section>
+</main>
+
+<!-- Pie de página -->
+<footer>
+    <div class="footer-movil">
+        <a href="./Feed-principal-usuario.html" class="Elemento-footer">
+            <img src="../recursos/icons/casita.png" alt="Inicio">
+            <p>Inicio</p>
+        </a>
+
+        <a href="./Mi-feed.html" class="Elemento-footer">
+            <img src="../recursos/icons/usuarios.png" alt="Feed">
+            <p>Feed</p>
+        </a>
+
+        <a href="./perfil.html" class="Elemento-footer activo">
+            <img src="../recursos/icons/perfil.png" alt="Perfil">
+            <p>Perfil</p>
+        </a>
+    </div>
+    <div class="footer-desktop">
+        <span>Copyright© 2026 ObregonDice</span>
+    </div>
+</footer>
+<script type="module" src="../js/paginas/perfil.js"></script>
+</body>
 </html>

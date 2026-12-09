@@ -94,7 +94,7 @@ function pintarLugar(lugar) {
 
     descripcionLugar.textContent = lugar.descripcion;
     direccionLugar.textContent = lugar.direccion;
-    categoriaLugar.textContent = lugar.categoria;
+    categoriaLugar.textContent = lugar.categoria?.nombre ?? lugar.categoria;
 }
 
 /**
