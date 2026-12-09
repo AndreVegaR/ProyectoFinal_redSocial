@@ -671,6 +671,11 @@ main.contenedor-escribir-resena {
     width: 90%;
 }
 
+:where(body.page-form, body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) form div p {
+    text-align: center;
+    margin-top: 0;
+}
+
 :where(body.page-form, body:has(.footer-movil):has(main > form), body:has(.usuarioContenedor)) form div span {
     color: var(--colorResaltar);
     font-size: 1rem;
