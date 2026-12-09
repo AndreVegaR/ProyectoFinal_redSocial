@@ -581,6 +581,37 @@ main.contenedor-escribir-resena {
     background-color: var(--color-boton-publicar-hover);
 }
 
+
+/* Formulario de editar perfil*/
+.form-editar-perfil {
+    gap: 1.5rem;
+    padding: 1rem 0 2.5rem;
+}
+
+.form-editar-perfil legend {
+    margin-top: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.form-editar-perfil > div {
+    gap: 0.6rem;
+}
+
+.form-editar-perfil textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.form-editar-perfil input[type="file"] {
+    color: var(--colorTexto);
+    font-size: 1rem;
+}
+
+.form-editar-perfil button {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
 /* ==================================================================
    BLOQUE DE aaron.css (inicio de sesión, registro y lugar)
    ================================================================== */
@@ -1436,11 +1467,12 @@ dialog button {
     font-weight: normal;
 }
 
-.loader{
+.loader {
     width: 250px;
     margin-inline: auto;
     grid-column: 1 / -1; /* primer intento de centrarlo*/
 }
+
 /* ==================================================================
    MEDIA QUERIES (al final para que ganen a las reglas base)
    ================================================================== */
@@ -1481,7 +1513,8 @@ dialog button {
         margin-top: 3rem;
         bottom: 0;
         color: var(--colorPlaceholder);
-        span{
+
+        span {
             opacity: .60;
         }
     }
@@ -1552,7 +1585,7 @@ dialog button {
     }
 
     /* 2. Convierte el enlace <a> en un bloque centrado */
-    .usuarioContenedorInferior  a {
+    .usuarioContenedorInferior a {
         display: flex;
         justify-content: center;
         width: 100%;

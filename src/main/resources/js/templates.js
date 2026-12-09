@@ -14,12 +14,8 @@ export const tarjetaLugar = (lugar) => `
         <article class="tarjeta" data-id="${lugar.id}">
             <h3>${lugar.nombre}</h3>
             <div class="calificacion-tarjeta">
-                <img src="../recursos/icons/fueguito.png" alt="fuego_1">
-                <img src="../recursos/icons/fueguito.png" alt="fuego_2">
-                <img src="../recursos/icons/fueguito.png" alt="fuego_3">
-                <img src="../recursos/icons/fuego-apagado.png" alt="fuego_4">
-                <img src="../recursos/icons/fuego-apagado.png" alt="fuego_5">
-                <h3 class="numero-resenas">${lugar.calificacionPromedio}</h3>
+                ${fuegosLugar(lugar.calificacionPromedio)}
+                <h3 class="numero-resenas">${Math.round(lugar.calificacionPromedio)}</h3>
             </div>
 
             <img src="../recursos/imgs/${lugar.imagenUrl}" alt="${lugar.nombre}">
@@ -170,7 +166,7 @@ export function fuegosLugar(promedio) {
 export function tarjetaResena(resena) {
     const autor = typeof resena.usuario === "object" && resena.usuario !== null ? resena.usuario : null;
     const idAutor = autor?.id ?? resena.usuarioId ?? resena.idUsuario;
-    const usuario = escaparHtml(autor?.nickname ?? resena.nickname ?? resena.usuarioNickname ?? resena.usuario);
+    const usuario = escaparHtml(resena.nombreUsuario ?? autor?.nickname ?? resena.nickname ?? resena.usuario);
     const foto = escaparHtml(resena.fotoPerfil) || "../recursos/imgs/pfp_default.jpg";
     const comentario = escaparHtml(resena.texto ?? resena.comentario);
 
@@ -254,7 +250,7 @@ export const PerfilVacio = () => `
     </div>
 `;
 
-export function renderizarHeader({ paginaActiva = "", mostrarFiltros = true } = {}) {
+export function renderizarHeader({paginaActiva = "", mostrarFiltros = true} = {}) {
     const data = obtenerUsuario();
     const usuario = data?.usuario ?? data;
     const idUsuario = usuario?.id ?? usuario?._id ?? usuario?.idUsuario;

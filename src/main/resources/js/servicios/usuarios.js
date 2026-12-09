@@ -89,3 +89,21 @@ export async function obtenerResenasUsuario(id){
     return peticion(`/usuarios/${id}/resenas`);
 }
 
+/**
+ * Esta funcion sirve para actualizar los datos del perfil propio
+ * @param id identificador del usuario
+ * @param datos objeto con nickname, nombres, apellidos, fotoPerfil y descripcion
+ * @returns {Promise<void>}
+ */
+export async function actualizarPerfil(id, datos){
+
+    if(!id){
+        throw new Error("Perfil no disponible")
+    }
+
+    return peticion(`/usuarios/${id}`,
+        {metodo: "PUT",
+            cuerpo: datos
+        });
+}
+
