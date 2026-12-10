@@ -8,6 +8,7 @@ const campoApellidos = document.getElementById("txt-apellidos");
 const campoDescripcion = document.getElementById("comentarios");
 const campoFoto = document.getElementById("imagen-actualizar");
 const botonActualizar = document.getElementById("boton-actualizar");
+const campoImagen = document.getElementById("imagen-actualizar");
 
 // perfil que regresa el backend
 let perfil;
@@ -59,38 +60,41 @@ function pintarFormulario() {
 
 /** Toma lo que escribió el usuario, lo valida y lo manda al backend */
 async function editarPerfil() {
-    // se leen los valores NUEVOS de los campos (no los de perfil)
     const nickname = campoNickname.value.trim();
     const nombres = campoNombres.value.trim();
     const apellidos = campoApellidos.value.trim();
     const descripcion = campoDescripcion.value.trim();
-
+    const archivoImagen = campoImagen.files[0];
 
     if (nickname.length < 2 || nombres.length < 2 || apellidos.length < 2) {
         window.alert("Nombre de usuario, nombres y apellidos deben tener al menos 2 caracteres.");
         return;
     }
 
-    const datosPerfil = {
-        nickname: nickname,
-        nombres: nombres,
-        apellidos: apellidos,
-        descripcion: descripcion,
-        // null = el backend conserva la foto que ya tenía
-        fotoPerfil: null
-    };
+    // Usa formdata para la iamgen
+    const formData = new FormData();
+    formData.append("nickname", nickname);
+    formData.append("nombres", nombres);
+    formData.append("apellidos", apellidos);
+    formData.append("descripcion", descripcion);
+
+    if (archivoImagen) {
+        formData.append("archivoImagen", archivoImagen);
+    }
 
     cambiarEstadoBoton(true);
 
     try {
-        await actualizarPerfil(usuario.id, datosPerfil);
+        const usuarioActualizado = await actualizarPerfil(usuario.id, formData);
 
-        // se actualiza el usuario guardado en localStorage para que la próxima vez salgan los datos nuevos
+        // Actualiza localStorage incluyendo la nueva fotoPerfil que devuelva el backend
         guardarSesion(obtenerToken(), {
             ...usuario,
             nickname: nickname,
             nombres: nombres,
-            apellidos: apellidos
+            apellidos: apellidos,
+            descripcion: descripcion,
+            fotoPerfil: usuarioActualizado?.fotoPerfil ?? usuario.fotoPerfil
         });
 
         window.location.href = "perfil.html";

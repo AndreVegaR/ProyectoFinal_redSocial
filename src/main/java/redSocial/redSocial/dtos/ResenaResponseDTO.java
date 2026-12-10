@@ -13,6 +13,7 @@ public class ResenaResponseDTO {
     private Estado estado;
     private Long usuarioId;
     private String nombreUsuario;
+    private String fotoUsuario;
     private Long lugarId;
     private String nombreLugar;
 

@@ -1,14 +1,14 @@
 /**
- * Este javascript es para cuando se necesiten inyectar elementos el html
+ - Este javascript es para cuando se necesiten inyectar elementos el html
  */
 
 import {exigirSesion, cerrarSesion, obtenerUsuario} from "./sesion.js";
 
 /**
- * Estas tarjetas se van a cargar en el feed principal en el articulo llamado
- * contenedor-tarjetas-lugares
- * @param lugar
- * @returns {string}
+ - Estas tarjetas se van a cargar en el feed principal en el articulo llamado
+ - contenedor-tarjetas-lugares
+ - @param lugar
+ - @returns {string}
  */
 export const tarjetaLugar = (lugar) => `
         <article class="tarjeta" data-id="${lugar.id}">
@@ -35,10 +35,10 @@ const MESES_FEED = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep
 const MAXIMO_FUEGOS = 5;
 
 /**
- * Escapa el HTML
+ - Escapa el HTML
  *
- * @param texto
- * @returns {string}
+ - @param texto
+ - @returns {string}
  */
 function escaparHtml(texto) {
     return String(texto ?? "")
@@ -50,11 +50,11 @@ function escaparHtml(texto) {
 }
 
 /**
- * Da formato a la fecha de la reseña
+ - Da formato a la fecha de la reseña
  *
- * @param fecha de la reseña, en formato ISO o timestamp
+ - @param fecha de la reseña, en formato ISO o timestamp
  *
- * @return fecha con el formato para mostrar
+ - @return fecha con el formato para mostrar
  */
 function formatearFechaFeed(fecha) {
     const esSoloFecha = typeof fecha === "string" && fecha.length === 10;
@@ -65,11 +65,11 @@ function formatearFechaFeed(fecha) {
 }
 
 /**
- * Dibuja los íconos de fuego según si están apagados o prendidos
+ - Dibuja los íconos de fuego según si están apagados o prendidos
  *
- * @param calificacion valor de 0 a 5
+ - @param calificacion valor de 0 a 5
  *
- * @return cadena HTML con los iconos
+ - @return cadena HTML con los iconos
  */
 function fuegosCalificacion(calificacion) {
     let fuegos = "";
@@ -81,17 +81,17 @@ function fuegosCalificacion(calificacion) {
 }
 
 /**
- * Genera el HTML de la tarjeta de una reseña en el feed: usuario, calificación,
- * nombre del lugar, fecha, foto del lugar y comentario. Toda la tarjeta
- * es un enlace a la página del lugar
+ - Genera el HTML de la tarjeta de una reseña en el feed: usuario, calificación,
+ - nombre del lugar, fecha, foto del lugar y comentario. Toda la tarjeta
+ - es un enlace a la página del lugar
  *
- * @param resena de la tarjeta
+ - @param resena de la tarjeta
  *
- * @return HTML de la tarjeta
+ - @return HTML de la tarjeta
  */
 export function tarjetaResenaFeed(resena) {
     const usuario = escaparHtml(resena.usuario);
-    const foto = escaparHtml(resena.fotoPerfil);
+    const foto = escaparHtml(resena.fotoUsuario ?? resena.fotoPerfil) || "../recursos/imgs/pfp_default.jpg";
     const nombreLugar = escaparHtml(resena.nombreLugar);
     const fotoLugar = escaparHtml(resena.fotoLugar);
     const comentario = escaparHtml(resena.comentario);
@@ -129,11 +129,11 @@ export function tarjetaResenaFeed(resena) {
 }
 
 /**
- * Da formato a fecha
+ - Da formato a fecha
  *
- * @param fecha de la reseña
+ - @param fecha de la reseña
  *
- * @return fecha con el formato para mostrar
+ - @return fecha con el formato para mostrar
  */
 function formatearFecha(fecha) {
     const esSoloFecha = typeof fecha === "string" && fecha.length === 10;
@@ -144,30 +144,30 @@ function formatearFecha(fecha) {
 }
 
 /**
- * Genera los fueguitos de la calificación promedio de un lugar. Redondea
- * el promedio al entero más cercano, porque cada fueguito es completo
+ - Genera los fueguitos de la calificación promedio de un lugar. Redondea
+ - el promedio al entero más cercano, porque cada fueguito es completo
  *
- * @param promedio de calificación, de 0 a 5
+ - @param promedio de calificación, de 0 a 5
  *
- * @return cadena HTML con los iconos
+ - @return cadena HTML con los iconos
  */
 export function fuegosLugar(promedio) {
     return fuegosCalificacion(Math.round(promedio));
 }
 
 /**
- * Genera el HTML de la tarjeta de una reseña en la página del lugar:
- * usuario, calificación, fecha y comentario
+ - Genera el HTML de la tarjeta de una reseña en la página del lugar:
+ - usuario, calificación, fecha y comentario
  *
- * @param resena
+ - @param resena
  *
- * @return cadena HTML de la reseña
+ - @return cadena HTML de la reseña
  */
 export function tarjetaResena(resena) {
     const autor = typeof resena.usuario === "object" && resena.usuario !== null ? resena.usuario : null;
     const idAutor = autor?.id ?? resena.usuarioId ?? resena.idUsuario;
     const usuario = escaparHtml(resena.nombreUsuario ?? autor?.nickname ?? resena.nickname ?? resena.usuario);
-    const foto = escaparHtml(resena.fotoPerfil) || "../recursos/imgs/pfp_default.jpg";
+    const foto = escaparHtml(resena.fotoUsuario ?? resena.fotoPerfil) || "../recursos/imgs/pfp_default.jpg";
     const comentario = escaparHtml(resena.texto ?? resena.comentario);
 
     const fuegos = fuegosCalificacion(resena.calificacion);
@@ -193,10 +193,10 @@ export function tarjetaResena(resena) {
 }
 
 /**
- * Esta funcion nos genera la tarjeta de los usuarios
- * Nos sirve para listar los seguidores y seguidos
- * @param usuario objeto del usuario con sus datos
- * @returns {string} cadena html de la tarjeta
+ - Esta funcion nos genera la tarjeta de los usuarios
+ - Nos sirve para listar los seguidores y seguidos
+ - @param usuario objeto del usuario con sus datos
+ - @returns {string} cadena html de la tarjeta
  */
 export function tarjetaUsuario(usuario) {
     const textoBoton = usuario.siguiendo ? "Dejar de seguir" : "Seguir";
@@ -227,15 +227,15 @@ export function tarjetaUsuarioBuscador(usuario){
 `
 }
 /**
- * Esta funcion nos ayuda a generar las tarjetas de las reseñas que hizo un usuario
- * y esas reseñas se muestran en su perfil
- * @param resena recibe la reseña
- * @returns {string} cadena html de la tarjeta
+ - Esta funcion nos ayuda a generar las tarjetas de las reseñas que hizo un usuario
+ - y esas reseñas se muestran en su perfil
+ - @param resena recibe la reseña
+ - @returns {string} cadena html de la tarjeta
  */
 export function tarjetaResenaPerfil(resena) {
     return `
-        <a href="lugar.html?id=${resena.lugarId}">
-            <article class="tarjetaAndre reseniaPerfil">
+        <a href="lugar.html?id=${resena.lugarId}" style="display: block; margin-bottom: 16px;">
+            <article class="tarjetaAndre reseniaPerfil" style="padding: 20px;">
                 <div class="articuloCabeza">
                     <h2>${resena.nombreLugar}</h2>
                     <p>${resena.fecha}</p>
@@ -248,10 +248,10 @@ export function tarjetaResenaPerfil(resena) {
 
 
 /**
- * Esta funcion nos ayuda a generar un espacio en el cual se muestra que
- * el perfil esta vacio
- * @returns {string}
- * @constructor
+ - Esta funcion nos ayuda a generar un espacio en el cual se muestra que
+ - el perfil esta vacio
+ - @returns {string}
+ - @constructor
  */
 export const PerfilVacio = () => `
     <div class="contenidoVacio">

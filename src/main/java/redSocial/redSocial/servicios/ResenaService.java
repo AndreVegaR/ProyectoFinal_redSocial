@@ -50,6 +50,7 @@ public class ResenaService {
         Usuario usuario = resena.getUsuario();
         dto.setUsuarioId(usuario.getId());
         dto.setNombreUsuario(usuario.getNickname());
+        dto.setFotoUsuario(usuario.getFotoPerfil());
 
         Lugar lugar = resena.getLugar();
         dto.setLugarId(lugar.getId());
@@ -114,10 +115,6 @@ public class ResenaService {
         return resenaRepository
                 .findByUsuarioIdAndEstadoOrderByIdDesc(usuarioId, Estado.ACTIVO)
                 .stream().map(this::entidadDTO).toList();
-        // stream para no usar for
-        // map aplica una transformación, entonces, como itero resenia (this)
-        // pasa por el métodod e entidad dto para hacerlo dto y  recolectar esos datos
-        // en una lista gg
     }
 
     @Transactional
@@ -163,6 +160,4 @@ public class ResenaService {
         }
         return lista;
     }
-
-
 }

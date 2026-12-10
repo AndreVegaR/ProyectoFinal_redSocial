@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import redSocial.redSocial.Enumeradores.Estado;
 import redSocial.redSocial.Repositorios.UsuarioRepository;
 import redSocial.redSocial.dtos.*;
@@ -15,8 +16,14 @@ import redSocial.redSocial.modelos.Usuario;
 import redSocial.redSocial.repositorios.ResenaRepository;
 import redSocial.redSocial.seguridad.Encriptar;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UsuarioService {
@@ -48,6 +55,7 @@ public class UsuarioService {
         nuevoUsuario.setCorreo(dto.getCorreo());
         nuevoUsuario.setContrasenia(passwordEncoder.encode(dto.getContrasenia()));
         nuevoUsuario.setFecha_nacimiento(dto.getFechaNacimiento());
+        nuevoUsuario.setFotoPerfil("../recursos/img/pfp_default.png");
 
         Usuario guardado = usuarioRepository.save(nuevoUsuario);
 
@@ -62,7 +70,12 @@ public class UsuarioService {
         return response;
     }
 
-    public PerfilResponseDTO actualizarPerfil(Long id, ActualizarPerfilRequestDTO perfilRequestDTO, String correoValido) {
+    public PerfilResponseDTO actualizarPerfil(
+            Long id,
+            ActualizarPerfilRequestDTO perfilRequestDTO,
+            MultipartFile archivoImagen,
+            String correoValido) {
+
         Usuario actualizado = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
 
@@ -81,7 +94,11 @@ public class UsuarioService {
         actualizado.setApellidos(perfilRequestDTO.getApellidos());
         actualizado.setDescripcion(perfilRequestDTO.getDescripcion());
 
-        if (perfilRequestDTO.getFotoPerfil() != null) {
+        // Si el usuario subió una nueva imagen, la guardamos y generamos su URL relativa
+        if (archivoImagen != null && !archivoImagen.isEmpty()) {
+            String rutaRelativa = guardarImagenPerfil(archivoImagen);
+            actualizado.setFotoPerfil(rutaRelativa);
+        } else if (perfilRequestDTO.getFotoPerfil() != null) {
             actualizado.setFotoPerfil(perfilRequestDTO.getFotoPerfil());
         }
 
@@ -101,6 +118,30 @@ public class UsuarioService {
             }
         }
         return lista;
+    }
+
+    private String guardarImagenPerfil(MultipartFile archivo) {
+        try {
+            // Verifica que esta ruta coincida con la carpeta donde guardas las fotos de tus lugares
+            Path directorioDestino = Paths.get("src/main/resources/recursos/imgs");
+            if (!Files.exists(directorioDestino)) {
+                Files.createDirectories(directorioDestino);
+            }
+
+            String nombreOriginal = archivo.getOriginalFilename();
+            String extension = (nombreOriginal != null && nombreOriginal.contains("."))
+                    ? nombreOriginal.substring(nombreOriginal.lastIndexOf("."))
+                    : ".png";
+
+            String nombreUnico = UUID.randomUUID().toString() + extension;
+            Path rutaArchivo = directorioDestino.resolve(nombreUnico);
+
+            Files.copy(archivo.getInputStream(), rutaArchivo, StandardCopyOption.REPLACE_EXISTING);
+
+            return "../recursos/imgs/" + nombreUnico;
+        } catch (IOException e) {
+            throw new RuntimeException("Error al guardar la imagen de perfil", e);
+        }
     }
 
 

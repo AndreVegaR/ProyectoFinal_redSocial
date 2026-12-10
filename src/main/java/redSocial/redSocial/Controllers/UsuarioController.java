@@ -3,8 +3,10 @@ package redSocial.redSocial.Controllers;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import redSocial.redSocial.dtos.*;
 import redSocial.redSocial.servicios.ResenaService;
 import redSocial.redSocial.servicios.UsuarioService;
@@ -38,12 +40,13 @@ public class    UsuarioController {
         return resenaService.consultarPorUsuario(id);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<PerfilResponseDTO> actualizarPerfil(
             @PathVariable Long id,
-            @Valid @RequestBody ActualizarPerfilRequestDTO requestDTO,
+            @Valid @ModelAttribute ActualizarPerfilRequestDTO requestDTO,
+            @RequestParam(value = "archivoImagen", required = false) MultipartFile archivoImagen,
             @RequestAttribute("username") String correoValido) {
-        return ResponseEntity.ok(usuarioService.actualizarPerfil(id, requestDTO, correoValido));
+        return ResponseEntity.ok(usuarioService.actualizarPerfil(id, requestDTO, archivoImagen, correoValido));
     }
 
     @GetMapping("/{id}/seguidores")

@@ -1,7 +1,7 @@
 /**
- * Este módulo tiene la intención de ser el que usa fetch
- * o sea, es el que hará la petición, si es protegida, mete el token
- * valida estados del token, pa no estar repitiendo los servicios
+ - Este módulo tiene la intención de ser el que usa fetch
+ - o sea, es el que hará la petición, si es protegida, mete el token
+ - valida estados del token, pa no estar repitiendo los servicios
  */
 
 import {API_URL} from '../config.js';
@@ -9,11 +9,11 @@ import {obtenerToken, cerrarSesion} from '../sesion.js';
 
 
 /**
- * Como el backend arroja ya sea errorDTo o del jwtFilter,
- * la intención de este método es que le mande el mensaje de error
- * al cliente
- * @param datosError es el errorDTO
- * @param mensaje es el error del jwt
+ - Como el backend arroja ya sea errorDTo o del jwtFilter,
+ - la intención de este método es que le mande el mensaje de error
+ - al cliente
+ - @param datosError es el errorDTO
+ - @param mensaje es el error del jwt
  */
 function mensajeError(datosError, mensaje){
 
@@ -36,13 +36,13 @@ function mensajeError(datosError, mensaje){
 
 
 /**
- * método para hacer peticiones o bn request al bacckend
- * @param ruta
- * @param param1
- * @param param1.metodo
- * @param param1.cuerpo
- * @param param1.protegida
- * @returns {Promise<void>}
+ - método para hacer peticiones o bn request al bacckend
+ - @param ruta
+ - @param param1
+ - @param param1.metodo
+ - @param param1.cuerpo
+ - @param param1.protegida
+ - @returns {Promise<void>}
  */
 export async function peticion(
     ruta,
@@ -52,7 +52,15 @@ export async function peticion(
         protegida = true
     } = {}){
 
-    const headers = {'content-type': 'application/json'};
+
+    // Esto es pa las imágenes
+    const esFormData = cuerpo instanceof FormData;
+    const headers = {};
+
+    // Si no es imagen, le pone el content type normal
+    if (!esFormData) {
+        headers['content-type'] = 'application/json';
+    }
 
     // si es protegida, le pone el token a la cabecera y el backend luego
     // va a validar de quién es
@@ -67,7 +75,7 @@ export async function peticion(
         respuesta = await fetch(`${API_URL}${ruta}`, {
             method: metodo,
             headers,
-            body: cuerpo ? JSON.stringify(cuerpo) : null,
+            body: cuerpo ? (esFormData ? cuerpo : JSON.stringify(cuerpo)) : null,
         });
     }catch(error){
         throw new Error("No se pudo conectar al server.")

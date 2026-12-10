@@ -5,9 +5,9 @@ import {renderizarHeader} from "../templates.js";
 
 const SELECTOR_CONTENEDOR = ".contenedor-feed-lugares";
 const RUTA_LUGAR = "lugar.html";
-const IMG_PERFIL_DEFAULT = "../recursos/gamota.png";
 const ICONO_FUEGO_ENCENDIDO = "../recursos/icons/fueguito.png";
 const ICONO_FUEGO_APAGADO = "../recursos/icons/fuego-apagado.png";
+const IMG_PERFIL_DEFAULT = "../recursos/img/pfp_default.png";
 const TOTAL_FUEGOS = 5;
 
 async function iniciar() {
