@@ -73,8 +73,7 @@
                                  th:alt="'fuego_' + ${i}">
                         </div>
 
-                        <p class="fecha-resena"
-                           th:text="${resena.fecha != null ? #temporals.format(resena.fecha, 'dd MMM, yyyy') : ''}">
+                        <p class="fecha-resena" th:text="${resena.fecha}">
                             12 sep, 2026
                         </p>
                     </div>

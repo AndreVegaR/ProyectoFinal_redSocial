@@ -91,8 +91,11 @@ public class RedController {
     }
 
     @GetMapping("/admin/gestion-usuarios")
-    public String mostrarUsuarios(Model model) {
-        model.addAttribute("usuarios", usuarioService.consultarTodosLosUsuarios());
+    public String mostrarUsuarios(
+            @RequestParam(name = "nombreUsuario", required = false) String nombreUsuario,
+            Model model) {
+
+        model.addAttribute("usuarios", usuarioService.consultarUsuariosNickname(nombreUsuario));
         return "gestion-usuarios";
     }
 

@@ -3,7 +3,7 @@
     <title>Gestionar Usuarios</title>
 
     <main>
-        <form th:action="@{/admin/usuarios}" method="get">
+        <form th:action="@{/admin/gestion-usuarios}" method="get">
             <div id="gestion-usuarios">
                 <svg class="lupa-busqueda" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
@@ -11,13 +11,17 @@
                     <circle cx="10" cy="10" r="6.5"/>
                     <line x1="15" y1="15" x2="21" y2="21"/>
                 </svg>
-                <input type="text" name="nombreUsuario" id="txt-usuario" th:value="${param.nombreUsuario}" placeholder="Buscar usuario">
+                <input type="text" name="nombreUsuario" id="txt-usuario" th:value="${param.nombreUsuario}"
+                       placeholder="Buscar usuario">
             </div>
             <div id="seccion-usuarios">
                 <div class="tarjeta-usuario" th:each="usuario : ${usuarios}">
-                    <img th:src="${usuario.fotoPerfil != null} ? @{'/recursos/imgs/' + ${usuario.fotoPerfil}} : @{/recursos/imgs/perrolengua.png}" alt="Foto-perfil">
+                    <img th:src="${usuario.fotoPerfil != null} ? @{'/recursos/imgs/' + ${usuario.fotoPerfil}} : @{/recursos/imgs/perrolengua.png}"
+                         alt="Foto-perfil">
                     <p th:text="${usuario.nickname}">gamota</p>
-                    <button type="button" th:onclick="|window.location.href='@{/admin/usuarios/{id}(id=${usuario.id})}'|">Gestionar</button>
+                    <button type="button"
+                            th:onclick="|window.location.href='@{/admin/usuarios/{id}(id=${usuario.id})}'|">Gestionar
+                    </button>
                 </div>
             </div>
         </form>
