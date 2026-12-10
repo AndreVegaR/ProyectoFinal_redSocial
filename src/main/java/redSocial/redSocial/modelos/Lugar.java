@@ -34,6 +34,7 @@ public class Lugar {
     @Column(name = "imagen_url", length = 255)
     private String imagenUrl;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Estado estado = Estado.ACTIVO;
 
