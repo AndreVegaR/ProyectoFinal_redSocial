@@ -1,7 +1,7 @@
-import {exigirSesion, obtenerUsuario} from "../sesion.js";
+import {cerrarSesion, exigirSesion, obtenerUsuario} from "../sesion.js";
 import {PerfilVacio, tarjetaUsuario, tarjetaResenaPerfil, renderizarHeader} from "../templates.js";
 import {obtenerPerfil, obtenerSeguidores, obtenerSeguidos, seguir, dejarDeSeguir, obtenerResenasUsuario} from "../servicios/usuarios.js";
-
+import {logout} from "../config.js";
 //Variables para guardar el perfil que se esta viendo
 let idPerfil;
 let esPerfilPropios;
@@ -64,6 +64,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     contenedorInferior.addEventListener("click", manejarSeguirLista);
+
+    // para el cierre de sesión
+    if (logout) {
+        logout.addEventListener("click", () => {
+            cerrarSesion();
+        });
+    }
+
 });
 
 /**
