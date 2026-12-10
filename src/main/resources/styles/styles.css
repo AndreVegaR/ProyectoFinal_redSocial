@@ -89,7 +89,7 @@
 }
 
 .btn-lupa-desktop {
-    background-color: var(--color-boton-normal-desktop);
+    background: var(--color-boton-normal-desktop);
     border: none;
     padding: 0.7rem 1rem;
     cursor: pointer;
@@ -874,6 +874,38 @@ main.metricas {
     height: 75px;
     width: 75px;
     margin-right: 10px;
+}
+#contenedor-tarjetas-lugares .tarjetaUsuario {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    margin: 0;
+}
+
+#contenedor-tarjetas-lugares .tarjetaUsuario .pfp {
+    width: 3rem;
+    height: 3rem;
+    margin-right: 0;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+#contenedor-tarjetas-lugares .tarjetaUsuario p {
+    margin: 0;
+    font-weight: bold;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#contenedor-tarjetas-lugares .tarjetaUsuario button {
+    margin-left: auto;
+    width: auto;
+    padding: 0.45rem 0.9rem;
+    flex-shrink: 0;
 }
 
 
@@ -2048,8 +2080,31 @@ dialog button {
         width: 80%;
     }
 
-    .tarjetaUsuario {
-        width: 600px;
+    .contenedor-feed-lugares .tarjetaUsuario {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        gap: 0.8rem;
+        padding: 1rem 1.2rem;
+        margin: 0;
+    }
+
+    .contenedor-feed-lugares .tarjetaUsuario .pfp {
+        width: 3.5rem;
+        height: 3.5rem;
+        margin-right: 0;
+        object-fit: cover;
+    }
+
+    .contenedor-feed-lugares .tarjetaUsuario p {
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .contenedor-feed-lugares .tarjetaUsuario button {
+        margin-left: auto;
+        width: auto;
+        padding: 0.5rem 1rem;
     }
 
 

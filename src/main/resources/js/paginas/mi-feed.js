@@ -2,6 +2,7 @@ import {consultarFeed} from "../servicios/resenas.js";
 import {obtenerSeguidos} from "../servicios/usuarios.js";
 import {exigirSesion, obtenerUsuario, cerrarSesion} from "../sesion.js";
 import {renderizarHeader} from "../templates.js";
+import {logout} from "../config.js";
 
 const SELECTOR_CONTENEDOR = ".contenedor-feed-lugares";
 const RUTA_LUGAR = "lugar.html";
