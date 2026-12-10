@@ -2,6 +2,7 @@ package redSocial.redSocial.config;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -15,6 +16,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Autowired
     private AuthInterceptor authInterceptor;
+
+    @Value("${app.ruta-imagenes}")
+    private String rutaImagenes;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -41,7 +45,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:" + uploadPath + "/");
         registry.addResourceHandler("/styles/**")
                 .addResourceLocations("classpath:/styles/");
-        Path imgsDir = Paths.get("src/main/resources/recursos/imgs").toAbsolutePath();
+        Path imgsDir = Paths.get(rutaImagenes).toAbsolutePath();
 
         registry.addResourceHandler("/recursos/imgs/**")
                 .addResourceLocations(imgsDir.toUri().toString(), "classpath:/recursos/imgs/");

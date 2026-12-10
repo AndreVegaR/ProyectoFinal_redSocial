@@ -1,6 +1,7 @@
 package redSocial.redSocial.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,6 +23,9 @@ public class LugarService {
 
     @Autowired
     private LugarRepository lugarRepository;
+
+    @Value("${app.ruta-imagenes}")
+    private String rutaImagenes;
 
     public List<Lugar> listarLugares(String busqueda) {
         if (busqueda != null && !busqueda.isBlank()) {
@@ -74,13 +78,12 @@ public class LugarService {
 
     private void eliminarArchivo(String nombreArchivo) throws IOException {
         if (nombreArchivo != null && !nombreArchivo.isBlank()) {
-            Files.deleteIfExists(Paths.get("src/main/resources/recursos/imgs/").resolve(nombreArchivo));
+            Files.deleteIfExists(Paths.get(rutaImagenes).resolve(nombreArchivo));
         }
     }
 
     private String guardarArchivoEnCarpeta(MultipartFile imagen) throws IOException {
-        String carpetaDestino = "src/main/resources/recursos/imgs/";
-        Path rutaCarpeta = Paths.get(carpetaDestino);
+        Path rutaCarpeta = Paths.get(rutaImagenes);
 
         if (!Files.exists(rutaCarpeta)) {
             Files.createDirectories(rutaCarpeta);
