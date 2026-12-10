@@ -7,6 +7,7 @@ import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugar} from "../servicios/lugares.js";
 import {consultarResenasLugar} from "../servicios/resenas.js";
 import {fuegosLugar, NoResultado, tarjetaResena, renderizarHeader} from "../templates.js";
+import {IMG_URL} from "../config.js";
 
 // id del lugar que se está viendo (viene en la URL)
 let idLugar;
@@ -37,7 +38,7 @@ async function iniciarPagina() {
     // Inyecta el header
     const header = document.getElementById("main-header");
     if (header) {
-        header.innerHTML = renderizarHeader({ mostrarFiltros: false });
+        header.innerHTML = renderizarHeader({mostrarFiltros: false});
     }
 
     const btnLogout = document.getElementById("logout");
@@ -104,7 +105,7 @@ function pintarLugar(lugar) {
 
     // Le pone placeholder si no tiene
     imagenLugar.src = lugar.imagenUrl
-        ? `../recursos/imgs/${lugar.imagenUrl}`
+        ? `${IMG_URL}/${lugar.imagenUrl}`
         : "https://via.placeholder.com/427x160";
     imagenLugar.alt = `Foto de ${lugar.nombre}`;
 
