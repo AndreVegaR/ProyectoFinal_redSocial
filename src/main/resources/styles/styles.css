@@ -89,7 +89,7 @@
 }
 
 .btn-lupa-desktop {
-    background-color: var(--color-boton-normal-desktop);
+    background: var(--color-boton-normal-desktop);
     border: none;
     padding: 0.7rem 1rem;
     cursor: pointer;

@@ -41,6 +41,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         header.innerHTML = renderizarHeader({});
     }
 
+    const logout = document.getElementById("logout");
+    // para el cierre de sesión
+    if (logout) {
+        logout.addEventListener("click", () => {
+            cerrarSesion();
+        });
+    }
+
     await cargarPerfil();
     await cargarResenas();
 
@@ -65,12 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     contenedorInferior.addEventListener("click", manejarSeguirLista);
 
-    // para el cierre de sesión
-    if (logout) {
-        logout.addEventListener("click", () => {
-            cerrarSesion();
-        });
-    }
+
 
 });
 
