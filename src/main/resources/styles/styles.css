@@ -159,16 +159,37 @@
     margin-top: 0.5rem;
 }
 
+.filtros-desktop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
 .categorias-desktop {
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
     font-size: 0.95rem;
     font-weight: bold;
 }
 
-.dropdown {
-    cursor: pointer;
+.categorias-desktop label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: bold;
     color: white;
+    cursor: pointer;
+}
+
+.categorias-desktop input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--colorResaltar);
 }
 
 .calificacion-desktop {
@@ -176,6 +197,11 @@
     align-items: center;
     gap: 0.8rem;
     font-size: 0.9rem;
+}
+
+.dropdown {
+    cursor: pointer;
+    color: white;
 }
 
 .fuegos-desktop {

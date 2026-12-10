@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     buscadorDesktop = document.getElementById("input-buscador");
     btnBuscarDesktop = document.getElementById("btn-buscar");
     buscadorMovil = document.getElementById("barra-busqueda");
-    categoriasDesktop = document.querySelectorAll(".categorias-desktop .dropdown");
+    categoriasDesktop = document.querySelectorAll('.categorias-desktop input[type="checkbox"]');
     categoriasMovil = document.querySelectorAll('.opciones input[name="opcion"]');
     obtenerCalificacion = document.querySelectorAll(".calificacion, .fuegos-desktop");
     const logout = document.getElementById("logout");
@@ -127,18 +127,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // Aqui van los listener de las categorias
-    categoriasDesktop.forEach((categoria) => {
-        categoria.addEventListener("click", () => {
-            //Aqui tomamos el id de la que estaba seleccionada para desmarcarla
-            const id = categoria.dataset.id || "";
-            categoriaIdActual = categoriaIdActual === id ? "" : id;
+    categoriasDesktop.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+            // Desmarca los otros checkboxes para que solo quede uno seleccionado
+            categoriasDesktop.forEach((otro) => {
+                if (otro !== checkbox) otro.checked = false;
+            });
+
+            categoriaIdActual = checkbox.checked ? checkbox.value : "";
             cargarResultados();
         });
     });
-    // Aqui van los listener de las categorias
+
+    // Aqui van los listener de las categorias en móvil
     categoriasMovil.forEach((checkbox) => {
         checkbox.addEventListener("change", () => {
-            //Aqui toma el valor de la categoria selecciona en el checkbox
+            categoriasMovil.forEach((otro) => {
+                if (otro !== checkbox) otro.checked = false;
+            });
+
             categoriaIdActual = checkbox.checked ? checkbox.value : "";
             cargarResultados();
         });

@@ -301,10 +301,9 @@ export function renderizarHeader({paginaActiva = "", mostrarFiltros = true} = {}
 
                 <div class="filtros-desktop">
                     <div class="categorias-desktop">
-                        <span class="dropdown">Gastronomia</span>
-                        <span class="dropdown">Cultura</span>
-                        <span class="dropdown">Entretenimiento</span>
-                        <span class="dropdown">Naturaleza</span>
+                        <label><input type="checkbox" name="opcion-desktop" value="1"> Gastronomia</label>
+                        <label><input type="checkbox" name="opcion-desktop" value="2"> Naturaleza</label>
+                        <label><input type="checkbox" name="opcion-desktop" value="3"> Cafe</label>
                     </div>
 
                     <div class="calificacion-desktop">
