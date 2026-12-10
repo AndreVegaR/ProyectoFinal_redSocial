@@ -517,8 +517,6 @@ main.contenedor-escribir-resena {
     width: 100%;
 }
 
-/* REVISAR: en Leonel.css esta regla estaba 3 veces, y .seccion-calificacion h2, .fuegos-resena
-   y .formulario-resena estaban duplicados. Se unieron en una sola regla cada una. */
 .Body-escribir-reseña-desktop {
     display: none;
 }
@@ -743,6 +741,64 @@ main.contenedor-escribir-resena {
     padding-top: 1rem;
     width: 2rem;
     height: 2rem;
+}
+
+#header-lugar img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.reseña {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background-color: var(--colorTarjetaResena);
+    padding: 1rem;
+    border-radius: var(--radio-border);
+    margin-top: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.reseña .encabezado-usuario {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.reseña .foto-perfil {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.reseña h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--colorTexto);
+}
+
+.reseña p {
+    text-align: justify;
+    margin: 0;
+    color: var(--colorTextoResena);
+    line-height: 1.4;
+}
+
+.reseña .calificacion-usuario-lugar {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.reseña .calificacion-usuario-lugar img {
+    width: 1.1rem;
+    height: 1.1rem;
 }
 
 /* REVISAR: right, bottom y z-index no hacen nada porque el botón no tiene position.
@@ -1934,6 +1990,16 @@ dialog button {
         width: auto;
         padding-right: 1rem;
     }
+
+    .info-lugar-detalle {
+        min-width: 0;
+    }
+
+    #descripcion-lugar {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
 
     .info-lugar-detalle h3 {
         margin: 0;
