@@ -3,7 +3,7 @@
  */
 import {exigirSesion, cerrarSesion} from "../sesion.js";
 import {obtenerLugares} from "../servicios/lugares.js";
-import {NoResultado, tarjetaLugar, renderizarHeader, tarjetaUsuario, tarjetaUsuarioBuscador} from "../templates.js";
+import {NoResultado, tarjetaLugar, renderizarHeader, tarjetaUsuarioBuscador} from "../templates.js";
 import {obtenerUsuarios} from "../servicios/usuarios.js";
 import {logout} from "../config.js";
 

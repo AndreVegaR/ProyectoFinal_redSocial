@@ -216,13 +216,12 @@ export function tarjetaUsuario(usuario) {
 }
 
 export function tarjetaUsuarioBuscador(usuario){
-    const textoBoton = usuario.siguiendo ? "Siguiendo" : "Seguir";
-
     return `            
             <div class="tarjeta-usuario">
-                <img src="../recursos/imgs/${usuario.fotoPerfil}" alt="Foto de: ${usuario.nickname}">
+                <a href="./perfil.html?id=${usuario.id}" style="display: contents;">
+                <img class="pfp" src="${usuario.fotoPerfil || "../recursos/imgs/pfp_default.jpg"}" alt="Foto de ${usuario.nickname}">
                 <p>${usuario.nickname}</p>
-                <button>${textoBoton}</button>
+            </a>
             </div>
 `
 }
