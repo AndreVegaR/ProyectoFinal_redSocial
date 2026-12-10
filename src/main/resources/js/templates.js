@@ -2,6 +2,7 @@
  - Este javascript es para cuando se necesiten inyectar elementos el html
  */
 
+import {IMG_URL} from "./config.js";
 import {exigirSesion, cerrarSesion, obtenerUsuario} from "./sesion.js";
 
 /**
@@ -18,7 +19,7 @@ export const tarjetaLugar = (lugar) => `
                 <h3 class="numero-resenas">${Math.round(lugar.calificacionPromedio)}</h3>
             </div>
 
-            <img src="../recursos/imgs/${lugar.imagenUrl}" alt="${lugar.nombre}">
+            <img src="${IMG_URL}/${lugar.imagenUrl}" alt="${lugar.nombre}">
         </article>
 `;
 

@@ -68,6 +68,8 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if (path.equals("/api/usuarios") && method.equals("POST")) return true;
 
+        if (path.startsWith("/imagenes/") && method.equals("GET")) return true;
+
         return false;
     }
 
